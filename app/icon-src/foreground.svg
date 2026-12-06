@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="g" x1="130" y1="142" x2="382" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9a8bff"/>
+      <stop offset=".5" stop-color="#6f9dff"/>
+      <stop offset="1" stop-color="#4fd1c5"/>
+    </linearGradient>
+    <mask id="cut">
+      <rect width="512" height="512" fill="#fff"/>
+      <path fill-rule="evenodd" fill="#000"
+        d="M206 172h36v120h-36z
+           M242 172C306 172 342 196 342 232S306 292 242 292z
+           M242 202C288 202 312 214 312 232S288 262 242 262z"/>
+    </mask>
+  </defs>
+  <g mask="url(#cut)">
+    <rect x="130" y="142" width="252" height="180" rx="56" fill="url(#g)"/>
+    <path d="M176 318 162 374c-2 8 5 13 12 8l46-64z" fill="url(#g)"/>
+  </g>
+  <path d="M410 88c3.4 16 9.6 22.2 25.6 25.6-16 3.4-22.2 9.6-25.6 25.6-3.4-16-9.6-22.2-25.6-25.6 16-3.4 22.2-9.6 25.6-25.6z"
+        fill="#f4f4f7"/>
+  <circle cx="388" cy="148" r="4.5" fill="#4fd1c5"/>
+</svg>

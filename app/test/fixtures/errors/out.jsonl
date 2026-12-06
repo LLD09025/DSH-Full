@@ -1,0 +1,8 @@
+{"jsonrpc":"2.0","id":"probe_1","method":"session/query","params":{"sessionId":"x","contentBlocks":[]}}
+{"jsonrpc":"2.0","id":"probe_2","method":"session/query","params":{"sessionId":"870f3102-9cb8-4704-a12a-852be629dc57","contentBlocks":[{"type":"text","text":"hi"}]}}
+{"jsonrpc":"2.0","id":"probe_3","method":"probe/nonexistent","params":{}}
+{"jsonrpc":"2.0","id":"probe_4","method":"session/wait","params":{"sessionId":"e93c922f-2eef-4a84-b85d-9393a4bddc03"}}
+{"jsonrpc":"2.0","id":"probe_5","method":"initialize","params":{"provider":"custom-kakouai","model":"deepseek-v4.1-flash","cwd":"/root/workspace/dsh-full-probe/.run-workspace","approvalRequests":"yes"}}
+{"jsonrpc":"2.0","id":"probe_6","method":"initialize","params":{"provider":"probe-no-such-provider","model":"deepseek-v4.1-flash","cwd":"/root/workspace/dsh-full-probe/.run-workspace"}}
+{"jsonrpc":"2.0","id":"probe_7","method":"initialize","params":{"provider":"custom-kakouai","model":"probe-no-such-model","cwd":"/root/workspace/dsh-full-probe/.run-workspace"}}
+{"jsonrpc":"2.0","id":"probe_8","method":"initialize","params":{"provider":"custom-kakouai","model":"deepseek-v4.1-flash","cwd":"/root/workspace/dsh-full-probe/.run-workspace","maxTokens":-1}}

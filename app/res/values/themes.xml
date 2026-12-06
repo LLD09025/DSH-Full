@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色主题统一：windowBackground 先铺底色，避免启动白闪 -->
+    <style name="Theme.Dsh" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dsh_bg</item>
+        <item name="android:colorBackground">@color/dsh_bg</item>
+        <item name="android:colorAccent">@color/dsh_primary</item>
+        <item name="android:statusBarColor">@color/dsh_bg</item>
+        <item name="android:navigationBarColor">@color/dsh_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">@color/dsh_text</item>
+        <item name="android:textColorSecondary">@color/dsh_text_secondary</item>
+        <item name="android:textColorHint">@color/dsh_text_tertiary</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:alertDialogTheme">@style/Theme.Dsh.Dialog</item>
+        <item name="android:windowAnimationStyle">@style/Dsh.WindowAnimation</item>
+    </style>
+
+    <style name="Theme.Dsh.Dialog" parent="@android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@color/dsh_bg</item>
+        <item name="android:colorAccent">@color/dsh_primary</item>
+        <item name="android:textColorPrimary">@color/dsh_text</item>
+    </style>
+    <style name="Dsh.WindowAnimation">
+        <item name="android:activityOpenEnterAnimation">@anim/dsh_slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/dsh_slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/dsh_fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/dsh_fade_out</item>
+    </style>
+</resources>

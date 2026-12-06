@@ -1,0 +1,20 @@
+# dsh-full host configuration. No dependency on ~/.dsh/profiles/web.
+- id: sdk-app-startup
+  config:
+    profile: dsh-full
+
+- id: local-dsh-full-host
+  config:
+    host: 127.0.0.1
+    port: 0
+    profile: dsh-full
+    runtimeVersion: dsh-full-dev
+    dshVersion: 0.2.2-rc.1
+    handshakeFile: !!js "process.env.DSH_FULL_HOST_HANDSHAKE"
+    roots:
+      workspace:
+        path: !!js "process.cwd()"
+        writable: true
+
+- id: hmr
+  disabled: true

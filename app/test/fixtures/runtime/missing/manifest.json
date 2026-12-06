@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "product": "DSH",
+  "manifestId": "dsh-runtime-0.2.2-rc.1-arm64-fixture",
+  "runtime": {
+    "version": "0.2.2-rc.1",
+    "abi": "arm64-v8a",
+    "dshVersion": "0.2.2-rc.1",
+    "nodeVersion": "24.22.1"
+  },
+  "install": {
+    "entry": "bin/dsh",
+    "requiredFiles": [
+      "bin/dsh",
+      "rootfs/opt/dsh/index.js"
+    ],
+    "requiredFreeBytes": 0
+  },
+  "integrity": {
+    "treeDigest": "2330634fda0688ce17065a6f5f5db7e4094fe298c6fcdefdfa0ff676c0fd6982",
+    "files": [
+      {
+        "path": "bin/dsh",
+        "size": 30,
+        "sha256": "daa19a863ffd4c1c28c171653ebb988f92a4e3806843636014e6c6025b70eed2"
+      },
+      {
+        "path": "rootfs/opt/dsh/index.js",
+        "size": 30,
+        "sha256": "12bc246c4bd2540c184c4b13ee0aa5e3d2be0c51010177c1c59ed83f748ec76f"
+      },
+      {
+        "path": "LICENSES/LICENSE",
+        "size": 4,
+        "sha256": "adc37366f403835c1470ab2df93d3837d4719372fc1ef8593d922e06f033f8b2"
+      },
+      {
+        "path": "rootfs/opt/dsh/extra.js",
+        "size": 14,
+        "sha256": "373e3c38a46d196d8f7c80439128364d29019777c08466cd6a9be3c9fcdec5c9"
+      }
+    ]
+  },
+  "compatibility": {
+    "minAndroidSdk": 24,
+    "abis": [
+      "arm64-v8a"
+    ]
+  }
+}

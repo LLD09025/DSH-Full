@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:paddingLeft="@dimen/dsh_space_xl"
+    android:paddingTop="@dimen/dsh_space_xs"
+    android:paddingRight="@dimen/dsh_space_lg"
+    android:paddingBottom="@dimen/dsh_space_xs">
+
+    <TextView
+        android:id="@+id/tv_bubble_text"
+        style="@style/Dsh.Text.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bubble_user"
+        android:maxWidth="@dimen/dsh_bubble_max_width"
+        android:padding="@dimen/dsh_space_md"
+        android:textColor="@color/dsh_bubble_user_text"
+        android:textIsSelectable="true" />
+</LinearLayout>

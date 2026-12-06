@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Dsh.BottomNav"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dsh_nav_height"
+    android:orientation="horizontal">
+
+    <LinearLayout android:id="@+id/nav_chat" style="@style/Dsh.NavItem">
+        <ImageView android:src="@drawable/ic_nav_chat" style="@style/Dsh.NavItem.Icon"
+            android:contentDescription="@string/nav_chat" />
+        <TextView android:text="@string/nav_chat" style="@style/Dsh.NavItem.Label" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/nav_sessions" style="@style/Dsh.NavItem">
+        <ImageView android:src="@drawable/ic_nav_sessions" style="@style/Dsh.NavItem.Icon"
+            android:contentDescription="@string/nav_sessions" />
+        <TextView android:text="@string/nav_sessions" style="@style/Dsh.NavItem.Label" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/nav_workbench" style="@style/Dsh.NavItem">
+        <ImageView android:src="@drawable/ic_nav_workbench" style="@style/Dsh.NavItem.Icon"
+            android:contentDescription="@string/nav_workbench" />
+        <TextView android:text="@string/nav_workbench" style="@style/Dsh.NavItem.Label" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/nav_settings" style="@style/Dsh.NavItem">
+        <ImageView android:src="@drawable/ic_nav_settings" style="@style/Dsh.NavItem.Icon"
+            android:contentDescription="@string/nav_settings" />
+        <TextView android:text="@string/nav_settings" style="@style/Dsh.NavItem.Label" />
+    </LinearLayout>
+</LinearLayout>

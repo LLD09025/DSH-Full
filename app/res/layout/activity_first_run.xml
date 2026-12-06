@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/dsh_bg" android:orientation="vertical">
+
+    <LinearLayout style="@style/Dsh.TopBar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView style="@style/Dsh.Text.Title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/first_run_title" />
+        <TextView style="@style/Dsh.Text.Tiny" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="2dp"
+            android:text="@string/first_run_subtitle" />
+        <ProgressBar android:id="@+id/progress_import" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="4dp"
+            android:layout_marginTop="@dimen/dsh_space_sm" android:max="100"
+            android:progress="0" android:progressTint="@color/dsh_primary" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="@dimen/dsh_space_lg">
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/first_run_step0" />
+                <TextView android:id="@+id/tv_permission_summary" style="@style/Dsh.Text.Caption"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_xs" android:text="@string/perm_summary_unknown" />
+                <TextView style="@style/Dsh.Text.Tiny" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/perm_hint" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_perm_notifications" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_weight="1" android:text="@string/perm_notifications" />
+                    <Button android:id="@+id/btn_perm_accessibility" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_xs"
+                        android:layout_weight="1" android:text="@string/perm_accessibility" />
+                    <Button android:id="@+id/btn_perm_overlay" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_xs"
+                        android:layout_weight="1" android:text="@string/perm_overlay" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_xs" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_perm_battery" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_weight="1" android:text="@string/perm_battery" />
+                    <Button android:id="@+id/btn_perm_files" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_xs"
+                        android:layout_weight="1" android:text="@string/perm_files" />
+                    <Button android:id="@+id/btn_perm_microphone" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_xs"
+                        android:layout_weight="1" android:text="@string/perm_microphone" />
+                </LinearLayout>
+                <Button android:id="@+id/btn_perm_all" style="@style/Dsh.Button.Primary"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/perm_request_all" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/first_run_step1" />
+                <TextView android:id="@+id/tv_runtime_status" style="@style/Dsh.Text.BodySmall"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_xs" android:text="@string/first_run_runtime_unknown" />
+                <TextView android:id="@+id/tv_progress" style="@style/Dsh.Text.Tiny"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_pick_package" style="@style/Dsh.Button.Primary"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_weight="2" android:text="@string/first_run_pick_package" />
+                    <Button android:id="@+id/btn_autodiscover" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_sm" android:layout_weight="2"
+                        android:text="@string/first_run_autodiscover" />
+                </LinearLayout>
+                <Button android:id="@+id/btn_rollback" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:text="@string/first_run_rollback" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/first_run_step2" />
+                <EditText android:id="@+id/et_provider" style="@style/Dsh.Input" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:hint="@string/first_run_provider_hint" android:inputType="text" android:maxLines="1" />
+                <EditText android:id="@+id/et_model" style="@style/Dsh.Input" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:hint="@string/first_run_model_hint" android:inputType="text" android:maxLines="1" />
+                <EditText android:id="@+id/et_key" style="@style/Dsh.Input" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:hint="@string/first_run_key_hint" android:inputType="textPassword" android:maxLines="1" />
+                <TextView android:id="@+id/tv_key_status" style="@style/Dsh.Text.Tiny"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_save_key" style="@style/Dsh.Button.Primary"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_weight="1" android:text="@string/first_run_save_key" />
+                    <Button android:id="@+id/btn_test_key" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_sm" android:layout_weight="1"
+                        android:text="@string/first_run_test_key" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/first_run_step3" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_start_chat" style="@style/Dsh.Button.Primary"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_weight="2" android:text="@string/first_run_start_chat" />
+                    <Button android:id="@+id/btn_skip" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_sm" android:layout_weight="1"
+                        android:text="@string/first_run_skip" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView style="@style/Dsh.Text.Tiny" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                android:text="@string/first_run_footer" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

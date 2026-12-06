@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 手机操控无障碍服务：只读界面文字/可点元素，执行点击、滑动、输入、返回。
+     不读取通知、不监听密码框、不采集持续事件。 -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/phone_service_description"
+    android:notificationTimeout="200"
+    android:settingsActivity="com.aifenduan.dshfull.host.SettingsActivity"
+    android:summary="@string/phone_service_summary" />

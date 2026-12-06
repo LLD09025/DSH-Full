@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/dsh_bg" android:orientation="vertical">
+
+    <LinearLayout style="@style/Dsh.TopBar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView style="@style/Dsh.Text.Title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/nav_settings" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:text="@string/settings_subtitle"
+            android:textColor="@color/dsh_text_tertiary" android:textSize="@dimen/dsh_text_tiny" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="@dimen/dsh_space_lg">
+
+            <!-- 引擎 -->
+            <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/settings_group_engine" />
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_engine_detail" style="@style/Dsh.Text.Caption"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_start_engine" style="@style/Dsh.Button.Primary"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_weight="1" android:text="@string/action_start" />
+                    <Button android:id="@+id/btn_stop_engine" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_sm" android:layout_weight="1"
+                        android:text="@string/action_stop" />
+                </LinearLayout>
+                <TextView android:id="@+id/tv_host_detail" style="@style/Dsh.Text.Tiny"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_xs" />
+            </LinearLayout>
+
+            <!-- 模型与 Key -->
+            <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_lg"
+                android:text="@string/settings_group_key" />
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Caption" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/settings_key_hint" />
+                <Button android:id="@+id/btn_key" style="@style/Dsh.Button.Ghost" android:layout_width="match_parent"
+                    android:layout_height="@dimen/dsh_touch" android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/card_key_title" />
+            </LinearLayout>
+
+            <!-- 权限与手机操控 -->
+            <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_lg"
+                android:text="@string/settings_group_permissions" />
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_permission_detail" style="@style/Dsh.Text.Caption"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <TextView style="@style/Dsh.Text.Tiny" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/settings_permissions_hint" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_perm_accessibility" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1"
+                        android:text="@string/settings_perm_accessibility" />
+                    <Button android:id="@+id/btn_perm_files" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="40dp"
+                        android:layout_marginStart="@dimen/dsh_space_xs" android:layout_weight="1"
+                        android:text="@string/settings_perm_files" />
+                    <Button android:id="@+id/btn_perm_notifications" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="40dp"
+                        android:layout_marginStart="@dimen/dsh_space_xs" android:layout_weight="1"
+                        android:text="@string/settings_perm_notifications" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 运行时 -->
+            <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_lg"
+                android:text="@string/settings_group_runtime" />
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_payload_detail" style="@style/Dsh.Text.Caption"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_wizard" style="@style/Dsh.Button.Primary"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_weight="1" android:text="@string/settings_wizard" />
+                    <Button android:id="@+id/btn_key_diagnose" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/btn_key_diagnose" />
+                <Button android:id="@+id/btn_autostart" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/btn_autostart" />
+                <Button android:id="@+id/btn_permission_mode" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/btn_permission_mode" />
+                <Button android:id="@+id/btn_workspace" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/btn_workspace" />
+                <Button android:id="@+id/btn_tutorial" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_sm" android:layout_weight="1"
+                        android:text="@string/tutorial_open" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 诊断与反馈 -->
+            <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_lg"
+                android:text="@string/settings_group_diagnostics" />
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Caption" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/settings_diagnostics_hint" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" android:orientation="horizontal">
+                    <Button android:id="@+id/btn_diagnostics" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_weight="1" android:text="@string/wb_diag_title" />
+                    <Button android:id="@+id/btn_logs" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/btn_logs" />
+                <Button android:id="@+id/btn_licenses" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/btn_licenses" />
+                <Button android:id="@+id/btn_crash_log" style="@style/Dsh.Button.Ghost"
+                        android:layout_width="0dp" android:layout_height="@dimen/dsh_touch"
+                        android:layout_marginStart="@dimen/dsh_space_sm" android:layout_weight="1"
+                        android:text="@string/btn_crash_log" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 关于 -->
+            <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_lg"
+                android:text="@string/settings_group_about" />
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_about" style="@style/Dsh.Text.Caption"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/include_bottom_nav" />
+</LinearLayout>

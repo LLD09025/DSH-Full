@@ -1,0 +1,11 @@
+# 构建产物与大数据不进仓库
+app/build/
+app/*.apk
+app/assets/payload/
+runtime/out/
+keys/
+*.jks
+*.keystore
+keys/keystore.pass
+.DS_Store
+*.log

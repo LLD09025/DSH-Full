@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":"probe_14","method":"session/query","params":{"sessionId":"40be0b93-77cd-4a02-bed4-a80f30f5bb12","contentBlocks":[{"type":"text","text":"请只回复三个字符：OK。"}]}}

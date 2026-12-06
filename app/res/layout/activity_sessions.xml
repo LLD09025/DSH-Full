@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/dsh_bg" android:orientation="vertical">
+
+    <LinearLayout style="@style/Dsh.TopBar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView style="@style/Dsh.Text.Title" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sessions_title" />
+            <Button android:id="@+id/btn_new" style="@style/Dsh.Button.Ghost" android:layout_width="wrap_content"
+                android:layout_height="40dp" android:text="@string/action_new_session" />
+        </LinearLayout>
+        <TextView android:id="@+id/tv_caption" style="@style/Dsh.Text.Tiny" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingLeft="@dimen/dsh_space_lg"
+        android:paddingTop="@dimen/dsh_space_sm" android:paddingRight="@dimen/dsh_space_lg">
+        <EditText android:id="@+id/et_search" style="@style/Dsh.Input" android:layout_width="0dp"
+            android:layout_height="44dp" android:layout_weight="1" android:hint="@string/sessions_search_hint"
+            android:inputType="text" android:maxLines="1" />
+        <Button android:id="@+id/btn_search" style="@style/Dsh.Button.Ghost" android:layout_width="wrap_content"
+            android:layout_height="44dp" android:layout_marginStart="@dimen/dsh_space_sm" android:text="@string/action_search" />
+        <Button android:id="@+id/btn_refresh" style="@style/Dsh.Button.Ghost" android:layout_width="wrap_content"
+            android:layout_height="44dp" android:layout_marginStart="@dimen/dsh_space_xs" android:text="@string/action_refresh" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_marginTop="@dimen/dsh_space_sm" android:layout_weight="1">
+        <ListView android:id="@+id/list_items" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:divider="@null" android:dividerHeight="0dp"
+            android:paddingLeft="@dimen/dsh_space_lg" android:paddingRight="@dimen/dsh_space_lg"
+            android:clipToPadding="false" />
+        <include layout="@layout/view_state_loading" />
+        <include layout="@layout/view_state_empty" />
+        <include layout="@layout/view_state_error" />
+    </FrameLayout>
+
+    <include layout="@layout/include_bottom_nav" />
+</LinearLayout>

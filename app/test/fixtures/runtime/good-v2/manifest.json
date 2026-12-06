@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "product": "DSH",
+  "manifestId": "dsh-runtime-0.2.2-rc.2-arm64-fixture",
+  "runtime": {
+    "version": "0.2.2-rc.2",
+    "abi": "arm64-v8a",
+    "dshVersion": "0.2.2-rc.1",
+    "nodeVersion": "24.22.1"
+  },
+  "install": {
+    "entry": "bin/dsh",
+    "requiredFiles": [
+      "bin/dsh",
+      "rootfs/opt/dsh/index.js"
+    ],
+    "requiredFreeBytes": 0
+  },
+  "integrity": {
+    "treeDigest": "62aed9165ba3eec99dfc8f2e93facc7b66e14a8a7c976790902a79a24a7e16c8",
+    "files": [
+      {
+        "path": "bin/dsh",
+        "size": 30,
+        "sha256": "0fdcb946fda44d3d10300cb22522e4304b93354a52b8752a7ce7d314eecd0a0d"
+      },
+      {
+        "path": "rootfs/opt/dsh/index.js",
+        "size": 30,
+        "sha256": "6b60616261d151f012f092698c49a54f3b9b01b0bda2bac56713e54f4e402bee"
+      },
+      {
+        "path": "LICENSES/LICENSE",
+        "size": 4,
+        "sha256": "adc37366f403835c1470ab2df93d3837d4719372fc1ef8593d922e06f033f8b2"
+      }
+    ]
+  },
+  "compatibility": {
+    "minAndroidSdk": 24,
+    "abis": [
+      "arm64-v8a"
+    ]
+  }
+}

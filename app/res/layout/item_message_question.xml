@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="@dimen/dsh_space_lg"
+    android:layout_marginTop="@dimen/dsh_space_sm"
+    android:layout_marginRight="@dimen/dsh_space_xl"
+    android:layout_marginBottom="@dimen/dsh_space_sm"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="@dimen/dsh_space_md">
+
+    <TextView
+        android:id="@+id/tv_question_title"
+        style="@style/Dsh.Text.Section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:id="@+id/question_options"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/dsh_space_sm"
+        android:orientation="vertical" />
+
+    <Button
+        android:id="@+id/btn_question_cancel"
+        style="@style/Dsh.Button.Ghost"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/dsh_touch"
+        android:layout_gravity="end"
+        android:layout_marginTop="@dimen/dsh_space_sm"
+        android:text="@string/action_cancel" />
+</LinearLayout>

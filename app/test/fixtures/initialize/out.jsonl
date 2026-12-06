@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":"probe_9","method":"initialize","params":{"provider":"custom-kakouai","model":"deepseek-v4.1-flash","cwd":"/root/workspace/dsh-full-probe/.run-workspace","approvalRequests":true,"capabilities":{"userQuestions":true}}}

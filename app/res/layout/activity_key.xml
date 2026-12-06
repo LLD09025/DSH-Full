@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dsh_bg"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/Dsh.TopBar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <Button android:id="@+id/btn_back" style="@style/Dsh.Button.Ghost"
+                android:layout_width="wrap_content" android:layout_height="@dimen/dsh_touch"
+                android:text="@string/action_back" />
+            <TextView style="@style/Dsh.Text.Title" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="@dimen/dsh_space_sm"
+                android:text="@string/key_screen_title_simple" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/dsh_space_md" android:paddingTop="@dimen/dsh_space_md"
+            android:paddingRight="@dimen/dsh_space_md" android:paddingBottom="@dimen/dsh_space_xl">
+
+            <!-- 第一步：选渠道 -->
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/key_step1_title" />
+
+                <Button android:id="@+id/btn_mode_official" style="@style/Dsh.Button.Primary"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/key_mode_official" />
+
+                <Button android:id="@+id/btn_mode_relay" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/key_mode_relay" />
+
+                <TextView android:id="@+id/tv_key_status" style="@style/Dsh.Text.Tiny"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm" />
+            </LinearLayout>
+
+            <!-- 第二步：粘 Key -->
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/key_step2_title" />
+                <TextView style="@style/Dsh.Text.Caption" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/key_label_secret" android:textStyle="bold" />
+                <EditText android:id="@+id/et_key" style="@style/Dsh.Input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:hint="@string/key_hint_secret"
+                    android:inputType="textPassword" android:maxLines="1" android:singleLine="true" />
+                <Button android:id="@+id/btn_save_key" style="@style/Dsh.Button.Primary"
+                    android:layout_width="match_parent" android:layout_height="52dp"
+                    android:layout_marginTop="@dimen/dsh_space_md"
+                    android:text="@string/action_save_key" />
+                <Button android:id="@+id/btn_test_key" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/action_test_connection" />
+            </LinearLayout>
+
+            <!-- 高级设置：默认收起 -->
+            <TextView android:id="@+id/tv_advanced_toggle" style="@style/Dsh.Text.Tiny"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:gravity="center_vertical" android:text="@string/key_advanced_show" />
+
+            <LinearLayout android:id="@+id/advanced_container" style="@style/Dsh.Card"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/key_advanced_title" />
+                <TextView style="@style/Dsh.Text.Caption" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/key_label_provider" android:textStyle="bold" />
+                <EditText android:id="@+id/et_provider" style="@style/Dsh.Input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:hint="@string/key_hint_provider" android:inputType="text"
+                    android:maxLines="1" android:singleLine="true" />
+                <TextView style="@style/Dsh.Text.Caption" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/key_label_model" android:textStyle="bold" />
+                <EditText android:id="@+id/et_model" style="@style/Dsh.Input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:hint="@string/key_hint_model" android:inputType="text"
+                    android:maxLines="1" android:singleLine="true" />
+                <TextView style="@style/Dsh.Text.Caption" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/key_label_base_url" android:textStyle="bold" />
+                <Button android:id="@+id/btn_discover_models" style="@style/Dsh.Button.Ghost"
+                    android:layout_width="match_parent" android:layout_height="@dimen/dsh_touch"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:text="@string/action_discover_models" />
+                <EditText android:id="@+id/et_base_url" style="@style/Dsh.Input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_sm"
+                    android:hint="@string/key_hint_base_url" android:inputType="textUri"
+                    android:maxLines="1" android:singleLine="true" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/key_help_title" />
+                <TextView style="@style/Dsh.Text.BodySmall" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/key_help_body_simple" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/key_section_storage" />
+                <TextView android:id="@+id/tv_storage_detail" style="@style/Dsh.Text.Caption"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/dsh_space_xs" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

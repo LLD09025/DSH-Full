@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DSH 设计系统 · 深色（品牌基线：底色 #08080b · 主色紫 #8b7cff · 强调青 #4fd1c5） -->
+    <color name="dsh_bg">#08080b</color>
+    <color name="dsh_bg_raised">#0e1118</color>
+    <color name="dsh_card">#141821</color>
+    <color name="dsh_card_alt">#11151d</color>
+    <color name="dsh_stroke">#252b3a</color>
+    <color name="dsh_divider">#1c2230</color>
+    <color name="dsh_primary">#8b7cff</color>
+    <color name="dsh_primary_pressed">#7a6bee</color>
+    <color name="dsh_primary_disabled">#3a3f55</color>
+    <color name="dsh_accent">#4fd1c5</color>
+    <color name="dsh_text">#f4f4f7</color>
+    <color name="dsh_text_secondary">#9aa0b0</color>
+    <color name="dsh_text_tertiary">#6b7280</color>
+    <color name="dsh_danger">#ff6b6b</color>
+    <color name="dsh_warn">#ffb454</color>
+    <color name="dsh_success">#4fd1c5</color>
+    <color name="dsh_bubble_user">#8b7cff</color>
+    <color name="dsh_bubble_user_text">#ffffff</color>
+    <color name="dsh_chip_bg">#1b2130</color>
+    <color name="dsh_nav_inactive">#6b7280</color>
+    <color name="dsh_scrim">#66000000</color>
+    <color name="ic_launcher_background">#08080b</color>
+</resources>

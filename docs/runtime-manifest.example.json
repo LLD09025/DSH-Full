@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "product": "DSH",
+  "manifestId": "dsh-runtime-0.2.2-rc.1-arm64-2026-12-05.1",
+  "generatedAt": "2026-12-05T03:00:00Z",
+  "placeholder": true,
+  "note": "草案：所有 sha256 用 64 个 0 占位，sig 用占位串；构建脚本必须回填真实值后才可发布。字段语义见 dsh-full/docs/runtime-host.md 第 4 节。",
+  "runtime": {
+    "version": "0.2.2-rc.1",
+    "channel": "stable",
+    "buildId": "dsh-full-2026-12-05-arm64",
+    "dshVersion": "0.2.2-rc.1",
+    "nodeVersion": "24.22.1",
+    "rootfsId": "ubuntu-24.04-minbase",
+    "abi": "arm64-v8a",
+    "elfPageSize": 4096,
+    "entrypoints": {
+      "web": {
+        "command": ["/opt/node/bin/node", "/opt/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js", "web", "--no-open"],
+        "readyPattern": "^dsh web: (https?://\\S+)$",
+        "defaultPort": 3080,
+        "mode": "loopback-webview"
+      },
+      "sdk": {
+        "command": ["/opt/node/bin/node", "/opt/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js", "--profile", "sdk"],
+        "transport": "stdio-jsonrpc",
+        "protocolDoc": "dsh-full/docs/sdk-protocol.md"
+      },
+      "smoke": {
+        "command": ["/opt/node/bin/node", "/opt/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js", "--help"],
+        "timeoutMs": 20000
+      }
+    }
+  },
+  "defaultChannel": "full",
+  "channels": [
+    {
+      "id": "full",
+      "label": "完整版",
+      "description": "含文档转换（LibreOffice WASM），推荐",
+      "parts": [
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part00",
+          "offset": 0,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part01",
+          "offset": 33554432,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part02",
+          "offset": 67108864,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part03",
+          "offset": 100663296,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part04",
+          "offset": 134217728,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part05",
+          "offset": 167772160,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part06",
+          "offset": 201326592,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part07",
+          "offset": 234881024,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part08",
+          "offset": 268435456,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/full/part09",
+          "offset": 301989888,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "totalCompressedBytes": 335544320,
+      "compression": "gzip",
+      "archive": "tar.gz",
+      "uncompressedBytes": 912261120,
+      "files": 14200,
+      "dirs": 3900,
+      "requiredFreeBytes": 2684354560,
+      "concurrency": 2,
+      "resume": true
+    },
+    {
+      "id": "slim",
+      "label": "精简版",
+      "description": "不含文档转换（LibreOffice WASM），体积小约 55 MB",
+      "parts": [
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part00",
+          "offset": 0,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part01",
+          "offset": 33554432,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part02",
+          "offset": 67108864,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part03",
+          "offset": 100663296,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part04",
+          "offset": 134217728,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part05",
+          "offset": 167772160,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part06",
+          "offset": 201326592,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part07",
+          "offset": 234881024,
+          "size": 33554432,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "url": "https://dsh.example.com/runtime/0.2.2-rc.1/arm64-4k/slim/part08",
+          "offset": 268435456,
+          "size": 10485760,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "totalCompressedBytes": 278921216,
+      "compression": "gzip",
+      "archive": "tar.gz",
+      "uncompressedBytes": 754974720,
+      "files": 13100,
+      "dirs": 3600,
+      "requiredFreeBytes": 2147483648,
+      "concurrency": 2,
+      "resume": true
+    }
+  ],
+  "install": {
+    "installRoot": "files/runtime",
+    "installDir": "files/runtime/versions/${version}",
+    "stagingPattern": "files/runtime/.staging-${version}-${random}",
+    "currentPointer": "files/runtime/current",
+    "previousPointer": "files/runtime/previous",
+    "downloadDir": "files/runtime/downloads/${version}",
+    "tmpDir": "files/runtime/tmp",
+    "dataDir": "files/dsh-home",
+    "keepVersions": 2,
+    "tarSafety": {
+      "allowedTopLevel": ["rootfs/", "LICENSES/", "payload.json", "STAMP.json", "SOURCE-OFFER.txt"],
+      "maxFileBytes": 536870912,
+      "maxTotalBytes": 1610612736,
+      "maxEntries": 30000,
+      "rejectSymlinks": true,
+      "rejectHardlinks": true,
+      "rejectSpecialFiles": true,
+      "maxModeBits": "0755",
+      "requireUtf8Names": true
+    },
+    "steps": [
+      "check_space",
+      "fetch_manifest",
+      "verify_manifest_signature",
+      "download_parts",
+      "verify_part_hashes",
+      "join_parts",
+      "verify_archive_sha256",
+      "scan_tar_entries",
+      "extract_to_staging",
+      "verify_tree_digest",
+      "fsync_staging",
+      "smoke_test",
+      "atomic_switch",
+      "cleanup"
+    ]
+  },
+  "integrity": {
+    "archiveSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "manifestSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "treeDigest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "signature": {
+      "algo": "ed25519",
+      "keyId": "dsh-runtime-2026",
+      "sig": "BASE64_SIGNATURE_PLACEHOLDER",
+      "signedFields": [
+        "schemaVersion",
+        "product",
+        "manifestId",
+        "generatedAt",
+        "runtime",
+        "defaultChannel",
+        "channels",
+        "install",
+        "integrity.treeDigest",
+        "integrity.archiveSha256",
+        "compatibility",
+        "migration"
+      ]
+    },
+    "licenses": [
+      {
+        "component": "node",
+        "version": "24.22.1",
+        "spdx": "MIT",
+        "path": "LICENSES/Node-MIT.txt",
+        "sourceUrl": "https://nodejs.org/dist/"
+      },
+      {
+        "component": "@deepseek-ai/dsh",
+        "version": "0.2.2-rc.1",
+        "spdx": "MIT",
+        "path": "LICENSES/dsh-MIT.txt",
+        "sourceUrl": "https://registry.npmjs.org/@deepseek-ai/dsh"
+      },
+      {
+        "component": "@img/sharp-linux-arm64",
+        "version": "0.35.5",
+        "spdx": "Apache-2.0",
+        "path": "LICENSES/sharp-Apache-2.0.txt",
+        "sourceUrl": "https://www.npmjs.com/package/sharp"
+      },
+      {
+        "component": "sherpa-onnx-linux-arm64",
+        "version": "1.13.8",
+        "spdx": "Apache-2.0",
+        "path": "LICENSES/sherpa-onnx-Apache-2.0.txt",
+        "sourceUrl": "https://www.npmjs.com/package/sherpa-onnx-linux-arm64"
+      },
+      {
+        "component": "@deepseek-ai/libreoffice-kit-wasm",
+        "version": "0.1.5",
+        "spdx": "MPL-2.0",
+        "path": "LICENSES/libreoffice-kit-wasm-MPL-2.0.txt",
+        "sourceUrl": "https://www.npmjs.com/package/@deepseek-ai/libreoffice-kit-wasm"
+      },
+      {
+        "component": "proot",
+        "version": "termux-5.1.x",
+        "spdx": "GPL-2.0-or-later",
+        "path": "LICENSES/proot-GPL-2.0.txt",
+        "sourceUrl": "SOURCE-OFFER.txt",
+        "sourceOffer": true
+      },
+      {
+        "component": "libtalloc",
+        "version": "2.4.x",
+        "spdx": "LGPL-3.0-only",
+        "path": "LICENSES/libtalloc-LGPL-3.0.txt",
+        "sourceUrl": "SOURCE-OFFER.txt",
+        "sourceOffer": true
+      },
+      {
+        "component": "ubuntu-24.04-minbase",
+        "version": "24.04",
+        "spdx": "mixed",
+        "path": "LICENSES/ubuntu-copyrights/",
+        "sourceUrl": "http://archive.ubuntu.com/ubuntu/"
+      }
+    ],
+    "source": {
+      "buildScript": "tools/build-runtime.sh",
+      "buildCommit": "REPLACE_WITH_BUILD_COMMIT",
+      "lockfile": "package-lock.json",
+      "lockfileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reproducible": true
+    }
+  },
+  "compatibility": {
+    "minAndroidSdk": 26,
+    "targetAndroidSdk": 28,
+    "abis": ["arm64-v8a"],
+    "pageSizes": [4096],
+    "minRamMb": 3072,
+    "recommendedFreeBytes": 2684354560,
+    "blockedDevices": [],
+    "notes": [
+      "16 KB 页设备未验证，构建 16 KB 对齐变体前不下发",
+      "Android 10+ 的 exec 限制依赖 targetSdk 28 或 nativeLibraryDir 方案，见 runtime-host.md §9.1"
+    ]
+  },
+  "migration": {
+    "fromRuntimeVersions": ["0.2.0", "0.2.1", "0.2.2"],
+    "nodeMajorChanged": false,
+    "sessionFormat": "dsh-session-v4",
+    "dataCompatibleWithPrevious": true,
+    "mayWriteSessionData": true,
+    "recommendSessionSnapshot": true,
+    "pluginReinstallRequired": false
+  },
+  "rollback": {
+    "keepPrevious": true,
+    "previousCompatible": true,
+    "blockedIfSessionFormatNewer": true,
+    "instruction": "current=previous 后先冒烟；若旧版无法读新版会话，提示用户恢复 sessions 快照"
+  },
+  "smokeTest": {
+    "timeoutMs": 20000,
+    "steps": [
+      { "command": ["/opt/node/bin/node", "--version"], "expectPattern": "^v2[4-9]\\." },
+      { "command": ["/opt/node/bin/node", "-e", "console.log('dsh-smoke-ok')"], "expectPattern": "dsh-smoke-ok" }
+    ]
+  },
+  "releaseNotes": "草案示例：真实发布时由构建脚本生成，附带 changelog 与镜像列表。"
+}

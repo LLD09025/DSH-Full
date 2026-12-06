@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 基础空样式：其它 Dsh.* 名称按点号隐式继承它 -->
+    <style name="Dsh" />
+
+    <!-- 文字 -->
+    <style name="Dsh.Text" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textColor">@color/dsh_text</item>
+        <item name="android:textSize">@dimen/dsh_text_body</item>
+    </style>
+    <style name="Dsh.Text.Title" parent="@android:style/TextAppearance.Material.Headline">
+        <item name="android:textColor">@color/dsh_text</item>
+        <item name="android:textSize">@dimen/dsh_text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Dsh.Text.Section" parent="@android:style/TextAppearance.Material.Subhead">
+        <item name="android:textColor">@color/dsh_text</item>
+        <item name="android:textSize">@dimen/dsh_text_section</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Dsh.Text.Body" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textColor">@color/dsh_text</item>
+        <item name="android:textSize">@dimen/dsh_text_body</item>
+    </style>
+    <style name="Dsh.Text.BodySmall" parent="@android:style/TextAppearance.Material.Body2">
+        <item name="android:textColor">@color/dsh_text</item>
+        <item name="android:textSize">@dimen/dsh_text_body_small</item>
+    </style>
+    <style name="Dsh.Text.Caption" parent="@android:style/TextAppearance.Material.Caption">
+        <item name="android:textColor">@color/dsh_text_secondary</item>
+        <item name="android:textSize">@dimen/dsh_text_caption</item>
+    </style>
+    <style name="Dsh.Text.Tiny" parent="@android:style/TextAppearance.Material.Caption">
+        <item name="android:textColor">@color/dsh_text_tertiary</item>
+        <item name="android:textSize">@dimen/dsh_text_tiny</item>
+    </style>
+    <style name="Dsh.Text.Primary">
+        <item name="android:textColor">@color/dsh_primary</item>
+        <item name="android:textSize">@dimen/dsh_text_body</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 按钮（触控 ≥48dp） -->
+    <style name="Dsh.Button" parent="@android:style/Widget.Material.Button">
+        <item name="android:minHeight">@dimen/dsh_touch</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/dsh_text_body</item>
+        <item name="android:paddingLeft">@dimen/dsh_space_lg</item>
+        <item name="android:paddingRight">@dimen/dsh_space_lg</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="Dsh.Button.Primary" parent="Dsh.Button">
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/dsh_bubble_user_text</item>
+    </style>
+    <style name="Dsh.Button.Ghost" parent="Dsh.Button">
+        <item name="android:background">@drawable/bg_button_ghost</item>
+        <item name="android:textColor">@color/dsh_text</item>
+    </style>
+    <style name="Dsh.Button.Small" parent="Dsh.Button">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:textSize">@dimen/dsh_text_caption</item>
+        <item name="android:paddingLeft">@dimen/dsh_space_md</item>
+        <item name="android:paddingRight">@dimen/dsh_space_md</item>
+    </style>
+
+    <!-- 卡片 / 输入 -->
+    <style name="Dsh.Card">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">@dimen/dsh_space_lg</item>
+        <item name="android:layout_marginBottom">@dimen/dsh_space_md</item>
+    </style>
+    <style name="Dsh.Card.Flat">
+        <item name="android:background">@drawable/bg_card_flat</item>
+        <item name="android:padding">@dimen/dsh_space_md</item>
+    </style>
+    <style name="Dsh.Input" parent="@android:style/Widget.Material.EditText">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:minHeight">@dimen/dsh_touch</item>
+        <item name="android:paddingLeft">@dimen/dsh_space_md</item>
+        <item name="android:paddingRight">@dimen/dsh_space_md</item>
+        <item name="android:textColor">@color/dsh_text</item>
+        <item name="android:textColorHint">@color/dsh_text_tertiary</item>
+        <item name="android:textSize">@dimen/dsh_text_body</item>
+    </style>
+    <style name="Dsh.Chip" parent="@android:style/Widget.Material.TextView">
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:paddingLeft">@dimen/dsh_space_sm</item>
+        <item name="android:paddingRight">@dimen/dsh_space_sm</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:textSize">@dimen/dsh_text_tiny</item>
+        <item name="android:textColor">@color/dsh_text_secondary</item>
+    </style>
+
+    <!-- 顶部状态条 / 底部导航 -->
+    <style name="Dsh.TopBar">
+        <item name="android:background">@drawable/bg_topbar</item>
+        <item name="android:paddingLeft">@dimen/dsh_space_lg</item>
+        <item name="android:paddingRight">@dimen/dsh_space_lg</item>
+        <item name="android:paddingTop">@dimen/dsh_space_md</item>
+        <item name="android:paddingBottom">@dimen/dsh_space_sm</item>
+    </style>
+    <style name="Dsh.BottomNav">
+        <item name="android:background">@drawable/bg_nav_bar</item>
+        <item name="android:gravity">bottom</item>
+    </style>
+    <style name="Dsh.NavItem">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/dsh_nav_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">@dimen/dsh_touch</item>
+    </style>
+    <style name="Dsh.NavItem.Icon">
+        <item name="android:layout_width">@dimen/dsh_icon</item>
+        <item name="android:layout_height">@dimen/dsh_icon</item>
+        <item name="android:tint">@color/nav_tint</item>
+    </style>
+    <style name="Dsh.NavItem.Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textColor">@color/nav_tint</item>
+        <item name="android:textSize">@dimen/dsh_text_tiny</item>
+    </style>
+</resources>

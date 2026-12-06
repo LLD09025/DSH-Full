@@ -1,0 +1,8 @@
+{"jsonrpc":"2.0","id":"probe_1","error":{"code":-32603,"message":"session/query requires a non-empty contentBlocks array"}}
+{"jsonrpc":"2.0","id":"probe_2","error":{"code":-32603,"message":"SDK server is not initialized"}}
+{"jsonrpc":"2.0","id":"probe_3","error":{"code":-32603,"message":"unknown DeepSeek Harness SDK runtime method: probe/nonexistent"}}
+{"jsonrpc":"2.0","id":"probe_4","error":{"code":-32603,"message":"SDK server is not initialized"}}
+{"jsonrpc":"2.0","id":"probe_5","error":{"code":-32603,"message":"initialize approvalRequests must be a boolean"}}
+{"jsonrpc":"2.0","id":"probe_6","error":{"code":-32603,"message":"no adapter registered for provider \"probe-no-such-provider\""}}
+{"jsonrpc":"2.0","id":"probe_7","error":{"code":-32603,"message":"pi-ai provider \"custom-kakouai\" has no configured model \"probe-no-such-model\""}}
+{"jsonrpc":"2.0","id":"probe_8","error":{"code":-32603,"message":"initialize maxTokens must be a positive safe integer"}}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dsh_bg"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/Dsh.TopBar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <Button android:id="@+id/btn_back" style="@style/Dsh.Button.Ghost"
+                android:layout_width="wrap_content" android:layout_height="@dimen/dsh_touch"
+                android:text="@string/action_back" />
+            <TextView style="@style/Dsh.Text.Title" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:layout_marginStart="@dimen/dsh_space_sm"
+                android:text="@string/tutorial_title" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="@dimen/dsh_space_md" android:paddingTop="@dimen/dsh_space_md"
+            android:paddingRight="@dimen/dsh_space_md" android:paddingBottom="@dimen/dsh_space_xl">
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/tutorial_step1_title" />
+                <TextView style="@style/Dsh.Text.BodySmall" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/tutorial_step1_body" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/tutorial_step2_title" />
+                <TextView style="@style/Dsh.Text.BodySmall" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/tutorial_step2_body" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/tutorial_step3_title" />
+                <TextView style="@style/Dsh.Text.BodySmall" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/tutorial_step3_body" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/tutorial_phone_title" />
+                <TextView style="@style/Dsh.Text.BodySmall" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/tutorial_phone_body" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Dsh.Card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Dsh.Text.Section" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="@string/tutorial_limits_title" />
+                <TextView style="@style/Dsh.Text.BodySmall" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="@dimen/dsh_space_xs"
+                    android:text="@string/tutorial_limits_body" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.aifenduan.dshfull"
+    android:versionCode="54"
+    android:versionName="0.33.0">
+
+    <!-- 骨架只用到本机进程与通知；INTERNET 留给运行时访问模型，不用于任何跳转 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+
+    <application
+        android:name=".host.DshApp"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Dsh">
+
+        <activity
+            android:name=".host.MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".host.WorkbenchActivity" android:exported="false" />
+        <activity android:name=".host.PluginsActivity" android:exported="false" />
+        <activity android:name=".host.MarketActivity" android:exported="false" />
+        <activity android:name=".host.TerminalActivity" android:exported="false" />
+        <activity android:name=".host.ToolsActivity" android:exported="false" />
+        <activity android:name=".host.SkillsActivity" android:exported="false" />
+        <activity android:name=".host.SettingsActivity" android:exported="false" />
+        <activity android:name=".host.FirstRunActivity" android:exported="false" />
+        <activity android:name=".host.SessionsActivity" android:exported="false" />
+        <activity android:name=".host.ModelsActivity" android:exported="false" />
+        <activity android:name=".host.KeyActivity" android:exported="false" />
+        <activity android:name=".host.TutorialActivity" android:exported="false" />
+        <activity android:name=".host.FilesActivity" android:exported="false" />
+        <activity android:name=".host.UnavailableActivity" android:exported="false" />
+
+        <!-- 前台服务：只启动/停止本机运行时进程，不提供对外导出 -->
+        <service
+            android:name=".host.DshRuntimeService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <!-- 后台安装运行时：前台服务 + 通知进度 -->
+        <service
+            android:name=".host.PayloadInstallService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <!-- 手机操控：本 App 自己的无障碍服务，用户可在系统设置随时关闭 -->
+        <service
+            android:name=".phone.DshPhoneService"
+            android:exported="false"
+            android:label="@string/phone_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/dsh_phone_service" />
+        </service>
+        <!-- 开机/更新后自动拉起引擎（需用户先打开过一次 App） -->
+        <receiver
+            android:name=".host.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
