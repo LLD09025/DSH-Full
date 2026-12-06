@@ -1,25 +1,77 @@
-# DSH 完整版（独立 Android 宿主）
+# DSH 完整版 · 自带引擎的 Android AI 智能体
 
-一个**不依赖其它 App** 的 DSH 手机客户端：安装包内自带 Node + DSH 运行时，用 proot 在 App 私有目录里跑引擎，界面是原生 Android（无 WebView、无深链跳转）。
+[![License: MIT](https://img.shields.io/badge/License-MIT-8b7cff.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Android-7.0%2B-4fd1c5.svg)](#安装)
+[![Release](https://img.shields.io/github/v/release/LLD09025/DSH-Full?color=8b7cff)](https://github.com/LLD09025/DSH-Full/releases)
+[![Stars](https://img.shields.io/github/stars/LLD09025/DSH-Full?color=4fd1c5)](https://github.com/LLD09025/DSH-Full/stargazers)
 
-作者：爱偷懒的端 · 基于 DSH（MIT）开源运行时
+> 一个**不依赖其它 App** 的 DSH 手机客户端：安装包自带 Node + DSH 引擎，在手机上直接跑智能体。
+> 原生 Android 界面，无 WebView、无跳转、不借用别人的壳。
 
-## 这是什么
+作者：**爱偷懒的端** · 基于 [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh)（MIT）
 
-- **自带引擎**：安装包 79 MB，含精简 Ubuntu 基础层 + Node 24 + DSH 0.2.2-rc.1 + `dsh-full` profile
-- **原生界面**：对话气泡、审批卡片、会话、模型、文件、终端、插件、技能、工具与命令、手机操控
-- **中转站支持**：任意 OpenAI 兼容渠道（baseURL + 模型 + Key），可自动识别可用模型
-- **权限两档**：完全权限（工具自动执行）/ 部分权限（逐次审批）
-- **自启动**：进 App 自动启动引擎、开机自启、前台服务常驻
+---
+
+## 为什么做这个
+
+市面上多数「AI 手机客户端」是网页套壳：能力受限于别人的服务器，插件、文件、终端都摸不到。
+这个项目把**完整运行时**塞进安装包，在手机本地起一个真引擎，所以能：
+
+- 读写工作区文件、执行终端命令
+- 装插件、看技能、用斜杠命令
+- 通过无障碍服务**操控手机**（读屏、点击、输入）
+- 换任意 OpenAI 兼容中转站，自动识别可用模型
+
+## 安装
+
+从 [Releases](https://github.com/LLD09025/DSH-Full/releases) 下载最新 APK（约 79 MB），直接安装。
+
+首次打开会自动解包内置运行时（约 3 分钟，通知栏有进度），然后：
+
+1. 设置 →「模型与 API Key」
+2. 选「DeepSeek 官方」或「中转站」，粘一次 Key
+3. 回工作台点「启动引擎」→ 到「对话」页发消息
+
+> 没有 Key 时不会假装能用，会明确告诉你缺什么。
+
+## 能做什么
+
+| 能力 | 说明 |
+|---|---|
+| 对话 | 流式回复、图片（png/jpeg/webp/gif）、文本文件、审批卡片、提问卡片 |
+| 会话 | 新建、切换、搜索 |
+| 模型 | DeepSeek 官方 / 任意 OpenAI 兼容中转站，自动识别模型列表 |
+| 文件 | 浏览、读、写、重命名、删除 |
+| 终端 | 一次性命令执行（非交互式 PTY） |
+| 插件 | 列表、启停、bundle 安装/卸载 |
+| 技能 / 工具 / 命令 | 真实注册表，命令点一下填进输入框 |
+| 手机操控 | 无障碍读屏、点击、输入、返回 |
+| 权限 | 完全权限（自动执行）/ 部分权限（逐次审批） |
+| 工作区 | 可切换、可新建子目录 |
+| 自启动 | 进 App 自动启动引擎、开机自启、前台服务常驻 |
+| 诊断 | 引擎状态、脱敏摘要、崩溃日志、Key 自检 |
+
+## 架构
+
+```
+Android App (Java, 原生)
+├── SDK 通道  ←stdio JSON-RPC→  dsh --profile dsh-full  (proot 内)
+├── Host 通道 ←TCP 127.0.0.1→   local-dsh-full-host 插件
+└── 手机操控  ←TCP 127.0.0.1→   无障碍服务
+```
+
+运行时在 App 私有目录，通过打包进 `nativeLibraryDir` 的 proot + bionic loader 启动，
+rootfs 是精简 Ubuntu 基础层 + Node 24 + DSH。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
-| `app/` | Android 宿主（Java，无 Gradle，用 aapt2/javac/d8 手工构建） |
-| `host-plugin/` | 在运行时内提供 `host/1` 本机 API 的 Cordis 插件 |
-| `profile/` | 独立 `dsh-full` DSH profile 与双通道冒烟脚本 |
-| `docs/` | 架构、运行时、Host API、教程、功能状态 |
+| `app/` | Android 宿主（无 Gradle，aapt2/javac/d8 手工构建） |
+| `host-plugin/` | 运行时内的 `host/1` 本机 API 插件（Cordis） |
+| `profile/` | 独立 `dsh-full` profile 与双通道冒烟脚本 |
+| `docs/` | 架构、运行时安装器、Host API、教程、功能状态 |
+| `runtime/` | payload 扫描/校验/打包工具 |
 | `scripts/` | 真机日志读取、payload 导入门禁 |
 
 ## 构建
@@ -30,29 +82,41 @@
 cd app && bash test.sh && bash build.sh
 ```
 
-注意：**运行时 payload（约 79 MB）不在此仓库**，需另行生成：
+运行时 payload（约 79 MB）**不在仓库里**，需自行生成：
 
 ```sh
-# 从本机已安装的 Node/DSH 生成精简 payload
-cd runtime/out/dev && node build-dev-payload.mjs   # 需要 /opt/node 与 /opt/dsh
-node finalize-dev-payload.mjs                      # 裁剪 + 校验清单 + 打包
+cd runtime/out/dev
+node build-dev-payload.mjs     # 需要本机 /opt/node 与 /opt/dsh
+node finalize-dev-payload.mjs  # 裁剪 + 逐文件校验清单 + 打包
 cp dsh-runtime-dev-unsigned.tar.gz ../../../app/assets/payload/dsh-runtime.tar.gz
 ```
 
-## 技术要点（踩过的坑，写在文档里）
+## 踩过的坑（都写在 docs 里）
 
-- **targetSdk 必须是 28**：Android 10+ 禁止 targetSdk ≥ 29 的 App 执行私有目录里的二进制，而运行时 node 就在私有目录
-- **proot 用 nativeLibraryDir**：`libdsh_proot.so` / `libdsh_loader.so`，依赖 `libtalloc`、`libandroid-shmem` 由 assets 释放
-- **profile 要播种**：proot 把宿主 `dsh-home` 绑到 `/root/.dsh`，会盖住包内 profile，首次启动必须先把包内 `.dsh` 复制到宿主
-- **软链接两阶段物化**：tar 里的链接不落盘，先物化文件链接再复制目录链接，否则 `/lib`、`/bin` 会缺文件
-- **cwd 必须用 guest 路径**：`/root/workspace`，不能用手机宿主机路径
+- **targetSdk 必须是 28**：Android 10+ 禁止 targetSdk ≥ 29 的应用执行私有目录里的二进制
+- **proot 走 nativeLibraryDir**：`libdsh_proot.so` / `libdsh_loader.so`，依赖库从 assets 释放
+- **profile 要播种**：proot 把宿主 `dsh-home` 绑到 `/root/.dsh`，会盖住包内 profile
+- **软链接两阶段物化**：先文件链接、再目录链接，否则 `/lib`、`/bin` 会缺文件
+- **cwd 用 guest 路径**：`/root/workspace`，不是手机宿主机路径
 
-详见 `docs/`。
+## 路线图
+
+- [x] 内置运行时 + 原生界面
+- [x] 中转站与模型自动识别
+- [x] 图片/文件发送、权限两档、工作区切换
+- [ ] 交互式终端（PTY）
+- [ ] 智能体团队、自动化定时
+- [ ] 语音输入
+
+## 贡献
+
+欢迎提 [Issue](https://github.com/LLD09025/DSH-Full/issues) 和 PR。
+提 issue 前请看 [SECURITY.md](SECURITY.md)，**不要贴 API Key**。
+
+如果这个项目对你有用，点个 ⭐ Star 就是最好的支持。
 
 ## 许可
 
-MIT（本仓库代码）。打包进安装包的第三方组件见 `app/assets/licenses/COMPONENTS.md`：
-Node.js（MIT）、DSH（MIT）、proot（GPL-2.0-or-later）、talloc（LGPL-3.0-or-later）、
-libandroid-shmem（BSD-2-Clause）、Ubuntu base 各包。源码提供声明见 `app/assets/licenses/SOURCE-OFFER.md`。
-
-图标素材：Wikimedia Commons `Cute girl`（CC0 1.0 公有领域）。
+本仓库代码 MIT。安装包内第三方组件见 [app/assets/COMPONENTS.md](app/assets/COMPONENTS.md)，
+GPL/LGPL 组件的源码提供声明见 [app/assets/SOURCE-OFFER.md](app/assets/SOURCE-OFFER.md)。
+图标素材：Wikimedia Commons `Cute girl`（CC0 1.0）。
