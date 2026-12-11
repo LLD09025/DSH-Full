@@ -2,13 +2,16 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b7cff.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Android-7.0%2B-4fd1c5.svg)](#安装)
-[![Release](https://img.shields.io/github/v/release/LLD09025/DSH-Full?color=8b7cff)](https://github.com/LLD09025/DSH-Full/releases)
-[![Stars](https://img.shields.io/github/stars/LLD09025/DSH-Full?color=4fd1c5)](https://github.com/LLD09025/DSH-Full/stargazers)
+[![Release](https://img.shields.io/github/v/release/LLD09025/DSH-Full?color=8b7cff)](https://github.com/LLD09025/DSH-Full-Android/releases)
+[![Stars](https://img.shields.io/github/stars/LLD09025/DSH-Full?color=4fd1c5)](https://github.com/LLD09025/DSH-Full-Android/stargazers)
 
 > 一个**不依赖其它 App** 的 DSH 手机客户端：安装包自带 Node + DSH 引擎，在手机上直接跑智能体。
 > 原生 Android 界面，无 WebView、无跳转、不借用别人的壳。
 
-作者：**爱偷懒的端** · 基于 [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh)（MIT）
+作者：**爱偷懒的端** · 基于开源项目 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（MIT）
+
+> 本仓库只做 **Android 宿主层**（界面、进程、安装器、Host 插件）；引擎本身是上游开源包
+> `@deepseek-ai/dsh`（当前打包 0.2.2-rc.1），版权归 DeepSeek 团队，遵循 MIT。
 
 ---
 
@@ -24,7 +27,7 @@
 
 ## 安装
 
-从 [Releases](https://github.com/LLD09025/DSH-Full/releases) 下载最新 APK（约 79 MB），直接安装。
+从 [Releases](https://github.com/LLD09025/DSH-Full-Android/releases) 下载最新 APK（约 79 MB），直接安装。
 
 首次打开会自动解包内置运行时（约 3 分钟，通知栏有进度），然后：
 
@@ -110,7 +113,7 @@ cp dsh-runtime-dev-unsigned.tar.gz ../../../app/assets/payload/dsh-runtime.tar.g
 
 ## 贡献
 
-欢迎提 [Issue](https://github.com/LLD09025/DSH-Full/issues) 和 PR。
+欢迎提 [Issue](https://github.com/LLD09025/DSH-Full-Android/issues) 和 PR。
 提 issue 前请看 [SECURITY.md](SECURITY.md)，**不要贴 API Key**。
 
 如果这个项目对你有用，点个 ⭐ Star 就是最好的支持。
