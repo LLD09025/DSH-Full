@@ -68,8 +68,8 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
     private LinearLayout emptyState;
     private LinearLayout suggestionContainer;
     private EditText etInput;
-    private Button btnSend;
-    private Button btnStop;
+    private View btnSend;
+    private View btnStop;
 
     private HostApiClient hostClient;
     private HostApiClient.StateListener hostStateListener;
@@ -96,6 +96,7 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
     protected void onCreate(Bundle savedInstanceState) {
         try {
             super.onCreate(savedInstanceState);
+
             LogFile.write("MainActivity", "onCreate");
             setContentView(R.layout.activity_main);
 
@@ -119,9 +120,12 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
         bindButtonPress(findViewById(R.id.btn_send));
         bindButtonPress(findViewById(R.id.btn_stop));
             bindComposer();
+            bindScrollButton();
         bindAttachments();
+        bindQuickChips();
             buildSuggestions();
             renderEngine(runtime.state().wire(), runtime.detail());
+            renderSessionHeader();
 
             hostClient = ((DshApp) getApplication()).hostClient();
             if (hostClient != null) {
@@ -170,7 +174,10 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
     @Override
     protected void onStop() {
         if (receiverRegistered) {
-            unregisterReceiver(statusReceiver);
+            try {
+                unregisterReceiver(statusReceiver);
+            } catch (RuntimeException ignored) {
+            }
             receiverRegistered = false;
         }
         super.onStop();
@@ -178,7 +185,9 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
 
     @Override
     protected void onDestroy() {
-        runtime.removeListener(this);
+        if (runtime != null) {
+            runtime.removeListener(this);
+        }
         if (hostClient != null && hostStateListener != null) {
             hostClient.removeStateListener(hostStateListener);
             hostStateListener = null;
@@ -213,6 +222,20 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
         etInput.setText(prefill);
         etInput.setSelection(prefill.length());
         intent.removeExtra(EXTRA_PREFILL);
+    }
+
+    /** 顶栏副标题：显示当前渠道/模型，一眼能看到在用什么。 */
+    private void renderSessionHeader() {
+        TextView detail = findViewById(R.id.tv_state_detail);
+        if (detail == null) return;
+        RuntimeManager.LaunchOptions options = ((DshApp) getApplication()).launchOptions();
+        String provider = options.provider == null ? "" : options.provider;
+        String model = options.model == null ? "" : options.model;
+        if (provider.isEmpty() && model.isEmpty()) {
+            detail.setText(getString(R.string.chat_status_idle));
+        } else {
+            detail.setText(provider + " · " + model);
+        }
     }
 
     private void renderEngine(String wire, String detail) {
@@ -262,6 +285,84 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
 
     // ---------------- 输入区 ----------------
 
+    /** 顶部菜单 + 快捷胶囊（截图风格）。 */
+    private void bindQuickChips() {
+        View drawer = findViewById(R.id.btn_nav_drawer);
+        if (drawer != null) {
+            drawer.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    startActivity(new android.content.Intent(MainActivity.this, SettingsActivity.class));
+                }
+            });
+        }
+        View summary = findViewById(R.id.chip_summary);
+        if (summary != null) {
+            summary.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    etInput.setText("请总结一下我们刚才聊的内容，用要点列出。");
+                    etInput.setSelection(etInput.getText().length());
+                }
+            });
+        }
+        View workbench = findViewById(R.id.chip_workbench);
+        if (workbench != null) {
+            workbench.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    startActivity(new android.content.Intent(MainActivity.this, WorkbenchActivity.class));
+                }
+            });
+        }
+        View webWorkbench = findViewById(R.id.chip_web_workbench);
+        if (webWorkbench != null) {
+            webWorkbench.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    startActivity(new android.content.Intent(MainActivity.this, WebWorkbenchActivity.class));
+                }
+            });
+        }
+        View phone = findViewById(R.id.chip_phone);
+        if (phone != null) {
+            phone.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (Permissions.accessibility(MainActivity.this)) {
+                        etInput.setText("看一下我现在手机屏幕上是啥，帮我处理。");
+                        etInput.setSelection(etInput.getText().length());
+                    } else {
+                        showMessage("还没开手机操控",
+                                "到 设置 → 权限与手机操控 →「手机操控」打开无障碍服务，"
+                                        + "之后我才能读屏和点击。");
+                    }
+                }
+            });
+        }
+        refreshPermissionChip();
+    }
+
+    /** 权限胶囊：显示当前是完全权限还是部分权限，点一下切换。 */
+    private void refreshPermissionChip() {
+        TextView chip = findViewById(R.id.chip_perm);
+        if (chip == null) return;
+        boolean full = ((DshApp) getApplication()).isFullAccess();
+        chip.setText(full ? R.string.perm_chip_full : R.string.perm_chip_partial);
+        chip.setTextColor(getResources().getColor(full ? R.color.dsh_accent : R.color.dsh_warn));
+        chip.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                final DshApp app = (DshApp) getApplication();
+                app.setPermissionMode(app.isFullAccess() ? "partial" : "full");
+                refreshPermissionChip();
+                appendStatusLine(app.isFullAccess()
+                        ? "已切到完全权限：工具调用自动执行"
+                        : "已切到部分权限：每次调用会先问你");
+            }
+        });
+    }
+
     private void bindAttachments() {
         tvAttachments = findViewById(R.id.tv_attachments);
         View imageButton = findViewById(R.id.btn_pick_image);
@@ -271,6 +372,13 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
                 @Override
                 public void onClick(View view) {
                     pickAttachment("image/*", REQ_IMAGE);
+                }
+            });
+            imageButton.setOnLongClickListener(new View.OnLongClickListener() {
+                @Override
+                public boolean onLongClick(View view) {
+                    pickAttachment("text/*", REQ_FILE);
+                    return true;
                 }
             });
         }
@@ -419,7 +527,13 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
     }
 
     private void updateRunningUi() {
-        btnStop.setVisibility(running ? View.VISIBLE : View.GONE);
+        if (btnStop != null) {
+            btnStop.setVisibility(running ? View.VISIBLE : View.GONE);
+        }
+        if (btnSend != null) {
+            // 生成中把发送键换成停止键（互斥），避免两个圆按钮并排
+            btnSend.setVisibility(running ? View.GONE : View.VISIBLE);
+        }
     }
 
     private void sendMessage() {
@@ -544,13 +658,51 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
         View view = inflate(R.layout.item_message_user);
         TextView bubble = view.findViewById(R.id.tv_bubble_text);
         bubble.setText(text);
+        bubble.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                showMessageActions(text);
+                return true;
+            }
+        });
     }
 
-    private void appendAssistantBubble(String text) {
+    private void appendAssistantBubble(final String text) {
         View view = inflate(R.layout.item_message_assistant);
         TextView bubble = view.findViewById(R.id.tv_bubble_text);
         bubble.setText(text);
+        bubble.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                showMessageActions(text);
+                return true;
+            }
+        });
         removeTyping();
+    }
+
+    /** 长按消息：复制 / 重新发送这段内容。 */
+    private void showMessageActions(final String text) {
+        if (isFinishing() || isDestroyed()) return;
+        final String[] actions = {"复制", "作为新问题发送", "取消"};
+        new android.app.AlertDialog.Builder(this)
+                .setItems(actions, new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface dialog, int which) {
+                        if (which == 0) {
+                            android.content.ClipboardManager manager =
+                                    (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                            if (manager != null) {
+                                manager.setPrimaryClip(android.content.ClipData.newPlainText("DSH", text));
+                                appendStatusLine("已复制到剪贴板");
+                            }
+                        } else if (which == 1) {
+                            etInput.setText(text);
+                            etInput.setSelection(etInput.getText().length());
+                        }
+                    }
+                })
+                .show();
     }
 
     private void appendStatusLine(String text) {
@@ -612,6 +764,31 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
                 }
             }
         }, RESPONSE_TIMEOUT_MS);
+    }
+
+    private void bindScrollButton() {
+        final View button = findViewById(R.id.btn_scroll_bottom);
+        if (button == null) return;
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                scrollToBottom();
+            }
+        });
+        findViewById(R.id.scroll_chat).setOnScrollChangeListener(
+                new View.OnScrollChangeListener() {
+                    @Override
+                    public void onScrollChange(View v, int x, int y, int oldX, int oldY) {
+                        View scroll = findViewById(R.id.scroll_chat);
+                        if (!(scroll instanceof android.widget.ScrollView)) return;
+                        android.widget.ScrollView sv = (android.widget.ScrollView) scroll;
+                        View child = sv.getChildAt(0);
+                        if (child == null) return;
+                        int distance = child.getBottom() - (sv.getScrollY() + sv.getHeight());
+                        boolean show = distance > 240;
+                        button.setVisibility(show ? View.VISIBLE : View.GONE);
+                    }
+                });
     }
 
     private void scrollToBottom() {
@@ -828,9 +1005,15 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
 
     @Override
     public void onStateChanged(final RuntimeManager.State state, final String detail) {
+        if (state == RuntimeManager.State.STARTING) {
+            // 新一轮引擎启动：清空去重集合，否则新会话的事件会被当成"已见过"而丢弃
+            seenEventTypes.clear();
+            renderedMessages.clear();
+        }
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
+                if (isFinishing() || isDestroyed()) return;
                 renderEngine(state.wire(), detail);
             }
         });
@@ -838,6 +1021,7 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
 
     @Override
     public void onSessionEvent(final SdkEvents.Event event) {
+        if (isFinishing() || isDestroyed()) return;
         if (event != null && event.type != null && seenEventTypes.add(event.type)) {
             LogFile.write("chat", "首次收到事件类型：" + event.type);
         }
@@ -853,9 +1037,16 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
                     LogFile.write("chat", "收到回复 " + event.assistantText.length() + " 字");
                     appendAssistantBubble(event.assistantText);
                 } else if ("turn/end".equals(event.type)) {
-                    LogFile.write("chat", "回合结束：" + event.turnEndReason);
+                    LogFile.write("chat", "回合结束：" + event.turnEndReason
+                            + (event.turnEndError == null ? "" : " · " + event.turnEndError));
+                    if ("error".equals(event.turnEndReason) && event.turnEndError != null) {
+                        appendErrorCard("模型调用失败", event.turnEndError
+                                + "\n\n检查：设置 →「模型与 Key 自检」；确认中转站地址、模型名、Key 都匹配。");
+                    }
                     appendStatusLine("回合结束（" + (event.turnEndReason == null ? "未知" : event.turnEndReason) + "）");
                     removeTyping();
+                    running = false;
+                    updateRunningUi();
                 } else if ("tool/call".equals(event.type)) {
                     String name = event.toolName == null ? "工具" : event.toolName;
                     appendToolCard("调用工具：" + name, callIdOf(event.raw));
@@ -871,6 +1062,7 @@ public class MainActivity extends HostPageActivity implements RuntimeManager.Lis
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
+                if (isFinishing() || isDestroyed()) return;
                 running = status.running;
                 if (running) {
                     ensureTyping();

@@ -56,7 +56,89 @@ public final class ProotLaunchPlanTest {
         }
     }
 
+    /** 回归：没有 patch 文件时不能带 --patch（否则运行时启动失败）。 */
+    private static void patchAbsentMeansNoFlag() throws Exception {
+        Fixture fx = new Fixture("no-patch");
+        try {
+            fx.install("1.2.3", sdkManifest(Arrays.asList(
+                    "/opt/node/bin/node", "/opt/dsh/lib/bin.js", "--profile", "dsh-full")));
+            List<String> command = ProotLaunchPlan.load(fx.paths).command();
+            TestSupport.check(!command.contains("--patch"), "无 patch 文件不带 --patch");
+        } finally {
+            fx.close();
+        }
+    }
+
+    /** 回归：设置工作区子目录后 -w 要指向 /root/workspace/<子目录>，且目录被创建。 */
+    private static void workspaceSubdirApplies() throws Exception {
+        Fixture fx = new Fixture("subdir");
+        try {
+            fx.install("1.2.3", sdkManifest(Arrays.asList(
+                    "/opt/node/bin/node", "/opt/dsh/lib/bin.js", "--profile", "dsh-full")));
+            ProotLaunchPlan plan = ProotLaunchPlan.load(fx.paths);
+            plan.applyPreferences("proj-a", "partial");
+            List<String> command = plan.command();
+            int at = command.indexOf("-w");
+            TestSupport.check(at > 0, "-w 参数存在");
+            TestSupport.eq("/root/workspace/proj-a", command.get(at + 1), "工作区子目录生效");
+            TestSupport.check(new File(fx.workspace, "proj-a").isDirectory(), "子目录已创建");
+        } finally {
+            fx.close();
+        }
+    }
+
+    /** 回归：web 子命令必须替换掉 --profile，不能出现 invalid profile name。 */
+    private static void webCommandShape() throws Exception {
+        Fixture fx = new Fixture("web-cmd");
+        try {
+            fx.install("1.2.3", sdkManifest(Arrays.asList(
+                    "/opt/node/bin/node", "/opt/dsh/lib/bin.js", "--profile", "dsh-full")));
+            ProotLaunchPlan plan = ProotLaunchPlan.load(fx.paths);
+            List<String> web = plan.commandWithGuest(Arrays.asList(
+                    "/opt/node/bin/node", "/opt/dsh/lib/bin.js", "web", "--no-open",
+                    "--port", "0", "--host", "127.0.0.1"));
+            TestSupport.check(web.contains("web"), "包含 web 子命令");
+            TestSupport.check(!web.contains("--profile"), "不残留 --profile");
+            TestSupport.check(!web.contains("dsh-full"), "不残留 profile 名");
+            int nodeAt = web.indexOf("/opt/node/bin/node");
+            TestSupport.check(nodeAt > 0 && web.get(nodeAt + 2).equals("web"), "node bin.js web 连续出现");
+        } finally {
+            fx.close();
+        }
+    }
+
+    /** 回归：dsh web 不接受 --patch；noPatch 变体必须干净。 */
+    private static void noPatchVariant() throws Exception {
+        Fixture fx = new Fixture("no-patch-web");
+        try {
+            fx.install("1.2.3", sdkManifest(Arrays.asList(
+                    "/opt/node/bin/node", "/opt/dsh/lib/bin.js", "--profile", "dsh-full")));
+            ProotLaunchPlan plan = ProotLaunchPlan.load(fx.paths);
+            java.io.File dshHome = fx.paths.dshHome;
+            if (!dshHome.isDirectory()) {
+                TestSupport.check(dshHome.mkdirs() || dshHome.isDirectory(), "创建 dsh-home");
+            }
+            java.io.File patch = new java.io.File(dshHome, "custom-provider.patch.yml");
+            java.io.FileOutputStream out = new java.io.FileOutputStream(patch);
+            try {
+                out.write("- id: x\n".getBytes("UTF-8"));
+            } finally {
+                out.close();
+            }
+            List<String> withPatch = plan.commandWithGuest(Arrays.asList("n", "b", "web"));
+            List<String> without = plan.commandWithGuestNoPatch(Arrays.asList("n", "b", "web"));
+            TestSupport.check(withPatch.contains("--patch"), "普通变体带 --patch");
+            TestSupport.check(!without.contains("--patch"), "noPatch 变体不带 --patch");
+        } finally {
+            fx.close();
+        }
+    }
+
     public static void run() throws Exception {
+        noPatchVariant();
+        webCommandShape();
+        workspaceSubdirApplies();
+        patchAbsentMeansNoFlag();
         textPointerIsAccepted();
         customProviderPatchIsPassed();
         resolvesCurrentManifestAndBuildsCommand();

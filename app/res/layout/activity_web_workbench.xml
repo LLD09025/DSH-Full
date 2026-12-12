@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/dsh_bg" android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingLeft="@dimen/dsh_space_md" android:paddingTop="@dimen/dsh_space_sm"
+        android:paddingRight="@dimen/dsh_space_md" android:paddingBottom="@dimen/dsh_space_xs">
+        <TextView android:id="@+id/btn_back" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="@drawable/bg_circle_button" android:gravity="center"
+            android:text="←" android:textColor="#e8eaf2" android:textSize="18sp" />
+        <TextView style="@style/Dsh.Text.Title" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_marginStart="@dimen/dsh_space_sm"
+            android:layout_weight="1" android:text="@string/web_workbench_title" />
+        <TextView android:id="@+id/btn_reload" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="@drawable/bg_circle_button" android:gravity="center"
+            android:text="⟳" android:textColor="#c9cede" android:textSize="18sp" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/tv_web_status" style="@style/Dsh.Text.Caption"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="@dimen/dsh_space_md" android:text="正在启动本地工作台…" />
+
+    <WebView android:id="@+id/web_view" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

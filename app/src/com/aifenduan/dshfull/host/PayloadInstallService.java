@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.IBinder;
 
+import com.aifenduan.dshfull.R;
 import com.aifenduan.dshfull.runtime.RuntimeLayout;
 import com.aifenduan.dshfull.runtime.RuntimeManager;
 
@@ -60,6 +61,17 @@ public class PayloadInstallService extends Service {
 
     public static String error() {
         return lastError;
+    }
+
+    /** 清空上一次的进度/错误，避免旧失败状态影响到新的安装尝试。 */
+    public static void resetState() {
+        synchronized (PayloadInstallService.class) {
+            finished = false;
+            lastError = null;
+            lastDetail = null;
+            lastStage = null;
+            lastPercent = 0;
+        }
     }
 
     public static void start(Context context) {
@@ -265,7 +277,7 @@ public class PayloadInstallService extends Service {
             builder = new Notification.Builder(this);
         }
         return builder
-                .setSmallIcon(android.R.drawable.stat_sys_download)
+                .setSmallIcon(R.drawable.ic_notify)
                 .setContentTitle("DSH 完整版 · " + title)
                 .setContentText(text)
                 .setOnlyAlertOnce(true)

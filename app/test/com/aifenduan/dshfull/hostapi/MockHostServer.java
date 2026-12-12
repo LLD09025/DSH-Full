@@ -128,12 +128,18 @@ public final class MockHostServer implements Closeable {
                 // dropAfterRequests 只作用于"下一条连接"，避免重连后又被立刻断开。
                 final int limit = dropAfterRequests;
                 dropAfterRequests = -1;
-                clients.submit(new Runnable() {
-                    @Override
-                    public void run() {
-                        serve(socket, limit);
-                    }
-                });
+                try {
+                    clients.submit(new Runnable() {
+                        @Override
+                        public void run() {
+                            serve(socket, limit);
+                        }
+                    });
+                } catch (java.util.concurrent.RejectedExecutionException stopped) {
+                    // 关闭时提交被拒：正常现象，安静退出
+                    try { socket.close(); } catch (IOException ignored) { }
+                    return;
+                }
             } catch (IOException error) {
                 if (!closed) {
                     // 测试期间 accept 失败不阻塞用例收尾

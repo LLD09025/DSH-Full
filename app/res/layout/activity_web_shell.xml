@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/dsh_bg" android:orientation="vertical">
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
+        <TextView android:id="@+id/btn_exit" android:layout_width="40dp"
+            android:layout_height="40dp" android:layout_gravity="top|start"
+            android:layout_margin="10dp" android:background="@drawable/bg_circle_button"
+            android:gravity="center" android:text="←" android:textColor="#E6E9F0"
+            android:textSize="17sp" android:alpha="0.82" />
+
+        <WebView android:id="@+id/web_view" android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <FrameLayout android:id="@+id/boot_panel" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:background="@color/dsh_bg">
+
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                android:contentDescription="@string/cover_desc"
+                android:scaleType="centerCrop" android:src="@drawable/boot_cover" />
+
+            <View android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_boot_scrim" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="bottom|center_horizontal" android:orientation="vertical"
+                android:paddingLeft="40dp" android:paddingRight="40dp"
+                android:paddingBottom="90dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:letterSpacing="0.15" android:text="DSH" android:textColor="@color/dsh_primary"
+                android:textSize="40sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="爱偷懒的端"
+                android:textColor="@color/dsh_text_tertiary" android:textSize="11sp" />
+            <TextView android:id="@+id/tv_phase" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                android:gravity="center" android:text="正在准备"
+                android:textColor="@color/dsh_text" android:textSize="15sp" />
+            <ProgressBar android:id="@+id/boot_bar" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="6dp"
+                android:layout_marginTop="22dp" android:max="100" android:progress="0"
+                android:progressBackgroundTint="#222833" android:progressTint="@color/dsh_primary" />
+            <TextView android:id="@+id/tv_percent" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                android:gravity="center" android:text="0%"
+                android:textColor="@color/dsh_text_secondary" android:textSize="12sp" />
+            <TextView android:id="@+id/tv_detail" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:gravity="center" android:lineSpacingExtra="3dp"
+                android:textColor="@color/dsh_text_tertiary" android:textSize="12sp" />
+            <TextView android:id="@+id/btn_log" android:layout_width="wrap_content"
+                android:layout_height="40dp" android:layout_marginTop="14dp"
+                android:gravity="center" android:paddingLeft="18dp" android:paddingRight="18dp"
+                android:text="查看日志" android:textColor="@color/dsh_text_secondary"
+                android:textSize="12sp" android:visibility="gone" />
+            <TextView android:id="@+id/tv_retry" android:layout_width="wrap_content"
+                android:layout_height="44dp" android:layout_marginTop="22dp"
+                android:background="@drawable/bg_pill_outline" android:gravity="center"
+                android:paddingLeft="28dp" android:paddingRight="28dp" android:text="重试"
+                android:textColor="#c9cede" android:textSize="14sp" android:visibility="gone" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+</LinearLayout>

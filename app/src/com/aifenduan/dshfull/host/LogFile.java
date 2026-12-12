@@ -195,7 +195,7 @@ public final class LogFile {
     private static String sanitize(String text) {
         if (text == null) return "";
         String value = text.replaceAll("(?i)(token|api[_-]?key|secret|password)\\s*[=:]\\s*\\S+", "$1=<redacted>");
-        return value.length() > 512 ? value.substring(0, 512) + "…" : value;
+        return value.length() > 4000 ? value.substring(0, 4000) + "…" : value;
     }
 
     private static String versionName(Context context) {

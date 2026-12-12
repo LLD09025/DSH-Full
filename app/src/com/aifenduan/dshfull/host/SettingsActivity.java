@@ -62,7 +62,13 @@ public class SettingsActivity extends HostPageActivity implements RuntimeManager
                     startActivity(new Intent(SettingsActivity.this, FirstRunActivity.class));
                 }
             });
-            findViewById(R.id.btn_key_diagnose).setOnClickListener(new View.OnClickListener() {
+            findViewById(R.id.btn_check_update).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                checkForUpdate();
+            }
+        });
+        findViewById(R.id.btn_key_diagnose).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 DshApp app = (DshApp) getApplication();
@@ -317,6 +323,63 @@ public class SettingsActivity extends HostPageActivity implements RuntimeManager
                 .show();
     }
 
+    /** 检查更新：读 GitHub Release，比较版本；有新版本给下载按钮。 */
+    private void checkForUpdate() {
+        showMessage("检查更新", getString(R.string.update_checking));
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                int code = 0;
+                String version = "0.0.0";
+                try {
+                    android.content.pm.PackageInfo info = getPackageManager()
+                            .getPackageInfo(getPackageName(), 0);
+                    code = info.versionCode;
+                    version = info.versionName;
+                } catch (Exception ignored) {
+                }
+                final UpdateChecker.Result result = UpdateChecker.check(code, version);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (isFinishing() || isDestroyed()) return;
+                        if (!result.ok) {
+                            showMessage("检查更新", result.describe()
+                                    + "\n\n可以手动到 https://github.com/LLD09025/DSH-Full/releases 查看。");
+                            return;
+                        }
+                        if (!result.hasUpdate) {
+                            showMessage("检查更新", result.describe());
+                            return;
+                        }
+                        new android.app.AlertDialog.Builder(SettingsActivity.this)
+                                .setTitle("发现新版本 " + result.latestVersion)
+                                .setMessage(result.notes == null || result.notes.isEmpty()
+                                        ? "有新版本可用。" : result.notes)
+                                .setPositiveButton(R.string.update_download,
+                                        new android.content.DialogInterface.OnClickListener() {
+                                            @Override
+                                            public void onClick(android.content.DialogInterface dialog, int which) {
+                                                String url = result.downloadUrl == null
+                                                        ? "https://github.com/LLD09025/DSH-Full/releases"
+                                                        : result.downloadUrl;
+                                                try {
+                                                    startActivity(new android.content.Intent(
+                                                            android.content.Intent.ACTION_VIEW,
+                                                            android.net.Uri.parse(url)));
+                                                } catch (RuntimeException error) {
+                                                    showMessage("打不开浏览器", url);
+                                                }
+                                            }
+                                        })
+                                .setNegativeButton("稍后", null)
+                                .show();
+                    }
+                });
+            }
+        }, "update-check").start();
+    }
+
     private void renderEngine(String wire, String detail) {
         if (tvEngineDetail == null) {
             return;
@@ -370,7 +433,7 @@ public class SettingsActivity extends HostPageActivity implements RuntimeManager
             version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (PackageManager.NameNotFoundException ignored) {
         }
-        tvAbout.setText("DSH 完整版 " + version + "\n独立原生宿主 · 不依赖 DSH Go、不使用 WebView\n"
+        tvAbout.setText("DSH 完整版 " + version + "\n作者：爱偷懒的端\n界面参考开源项目 dsh-Go（MIT，作者 CikeSeven）\n"
                 + "作者：爱偷懒的端 · https://lld09025.github.io/\n"
                 + "开源运行时协议，定制者保留署名。");
     }

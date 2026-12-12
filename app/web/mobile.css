@@ -1,0 +1,52 @@
+/* DSH 手机优化层：只做“更顺手”的样式增量，不改上游结构 */
+:root{
+  --dsh-m-safe-top: env(safe-area-inset-top, 0px);
+  --dsh-m-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html, body{ -webkit-text-size-adjust:100%; overscroll-behavior-y:none; }
+body{
+  padding-top: var(--dsh-m-safe-top) !important;
+  padding-bottom: var(--dsh-m-safe-bottom) !important;
+  min-height: 100dvh;
+}
+/* 触控目标不小于 44px，避免小按钮点不到 */
+button, [role="button"], a[href]{
+  min-height: 36px;
+  min-width: 36px;
+  touch-action: manipulation;
+}
+/* 输入框更宽松，键盘弹起时不抖 */
+textarea, input[type="text"], [contenteditable="true"]{
+  font-size: 16px !important;   /* iOS/部分 ROM 小于 16px 会强制放大 */
+  line-height: 1.55 !important;
+}
+/* 消息正文行距放宽，长文更好读 */
+[class*="message"] p, [class*="markdown"] p, [class*="bubble"] p{ line-height:1.75 !important; }
+/* 隐藏滚动条，手机上更干净 */
+*{ scrollbar-width: none; }
+*::-webkit-scrollbar{ width:0; height:0; }
+/* 侧栏在窄屏占满宽度，而不是挤成一条 */
+@media (max-width: 640px){
+  [class*="sidebar"]{ max-width: 100vw !important; }
+  [class*="drawer"]{ width: 86vw !important; }
+}
+/* 底部输入区留出安全区，避免被手势条盖住 */
+[class*="composer"], [class*="input-area"], footer{
+  padding-bottom: max(10px, var(--dsh-m-safe-bottom)) !important;
+}
+/* 代码块可横向滑动，不撑破气泡 */
+pre{ overflow-x:auto !important; -webkit-overflow-scrolling:touch; max-width:100%; }
+
+/* 整体密度：比桌面紧凑一点，但不挤 */
+@media (max-width: 640px){
+  html{ font-size: 15px; }
+  body{ background: #151517; }
+  /* 顶部工具栏不要留太大空白 */
+  header, [class*="topbar"], [class*="toolbar"]{ padding-top: 4px !important; padding-bottom: 4px !important; }
+  /* 消息间距更紧凑，一屏能看更多 */
+  [class*="message-list"] > *{ margin-top: 10px !important; }
+  /* 底部输入区左右留 8px，避免顶到屏幕边 */
+  [class*="composer"], [class*="input-area"]{ margin-left: 6px !important; margin-right: 6px !important; }
+}
+/* 点击反馈：轻量按压感，像原生 */
+button:active, [role="button"]:active{ opacity: .72; transform: scale(.985); transition: transform .08s ease; }

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.aifenduan.dshfull"
-    android:versionCode="54"
-    android:versionName="0.33.0">
+    android:versionCode="91"
+    android:versionName="0.59.0">
 
     <!-- 骨架只用到本机进程与通知；INTERNET 留给运行时访问模型，不用于任何跳转 -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -26,6 +26,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="false"
+        android:usesCleartextTraffic="true"
         android:extractNativeLibs="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.Dsh">
@@ -45,6 +46,9 @@
         <activity android:name=".host.MarketActivity" android:exported="false" />
         <activity android:name=".host.TerminalActivity" android:exported="false" />
         <activity android:name=".host.ToolsActivity" android:exported="false" />
+        <activity android:name=".host.WebWorkbenchActivity" android:exported="false" />
+        <activity android:name=".host.WebShellActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
         <activity android:name=".host.SkillsActivity" android:exported="false" />
         <activity android:name=".host.SettingsActivity" android:exported="false" />
         <activity android:name=".host.FirstRunActivity" android:exported="false" />

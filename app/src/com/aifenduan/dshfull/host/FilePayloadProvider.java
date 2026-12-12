@@ -63,6 +63,39 @@ public final class FilePayloadProvider implements PayloadProvider {
         }
     }
 
+    /** 供启动诊断读取：自定义渠道 patch 文件。 */
+    public File customProviderPatchFile() {
+        try {
+            return requirePlan().customProviderPatch();
+        } catch (IOException error) {
+            return new File(paths.dshHome, "custom-provider.patch.yml");
+        }
+    }
+
+    /** Web UI 启动命令：与引擎同一 proot/rootfs，只把 guest 子命令换成 dsh web。 */
+    public java.util.List<String> webCommand() throws IOException {
+        ProotLaunchPlan loaded = requirePlan();
+        java.util.List<String> guest = loaded.guestCommand();
+        if (guest.isEmpty()) throw new IOException("guest 命令为空");
+        String node = guest.get(0);
+        String bin = guest.size() > 1 ? guest.get(1) : "";
+        java.util.List<String> webArgs = new java.util.ArrayList<String>();
+        webArgs.add(node);
+        webArgs.add(bin);
+        webArgs.add("web");
+        webArgs.add("--no-open");
+        webArgs.add("--port");
+        webArgs.add("0");
+        webArgs.add("--host");
+        webArgs.add("127.0.0.1");
+        return loaded.commandWithGuestNoPatch(webArgs);
+    }
+
+    /** dsh-home 目录（写 provider patch 用）。 */
+    public java.io.File dshHomeDir() {
+        return paths.dshHome;
+    }
+
     @Override
     public String runtimeDir() {
         try {
@@ -85,11 +118,18 @@ public final class FilePayloadProvider implements PayloadProvider {
             File binDir = new File(runtimeDir, "rootfs/bin");
             File[] entries = binDir.listFiles();
             if (entries != null) {
+                int fixed = 0;
                 for (File entry : entries) {
-                    if (entry.isFile() && !entry.canExecute()) entry.setExecutable(true, false);
+                    if (entry.isFile() && !entry.canExecute() && entry.setExecutable(true, false)) {
+                        fixed++;
+                    }
+                }
+                if (fixed > 0) {
+                    LogFile.write("runtime", "已补执行位 " + fixed + " 个（rootfs/bin）");
                 }
             }
-        } catch (IOException ignored) {
+        } catch (Exception error) {
+            LogFile.write("runtime", "补执行位失败：" + error.getMessage());
         }
     }
 

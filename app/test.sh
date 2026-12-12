@@ -17,6 +17,8 @@ while IFS= read -r f; do SOURCES+=("$f"); done < <(find \
   "$ROOT/src/com/aifenduan/dshfull/host/CredentialsFile.java" \
   "$ROOT/src/com/aifenduan/dshfull/host/ProviderPatch.java" \
   "$ROOT/src/com/aifenduan/dshfull/host/ModelDiscovery.java" \
+  "$ROOT/src/com/aifenduan/dshfull/host/UpdateChecker.java" \
+  "$ROOT/src/com/aifenduan/dshfull/host/PatchMerge.java" \
   "$ROOT/src/com/aifenduan/dshfull/host/PayloadPackageInstaller.java" \
   "$ROOT/src/com/aifenduan/dshfull/host/HostApi.java" \
   "$ROOT/src/com/aifenduan/dshfull/host/HostApiException.java" \

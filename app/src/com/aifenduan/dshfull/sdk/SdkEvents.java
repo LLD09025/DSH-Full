@@ -27,16 +27,18 @@ public final class SdkEvents {
         public final long seq;
         public final String assistantText;
         public final String turnEndReason;
+        public final String turnEndError;
         public final String toolName;
         public final Map<String, Object> raw;
 
         Event(String sessionId, String type, long seq, String assistantText, String turnEndReason,
-              String toolName, Map<String, Object> raw) {
+              String turnEndError, String toolName, Map<String, Object> raw) {
             this.sessionId = sessionId;
             this.type = type;
             this.seq = seq;
             this.assistantText = assistantText;
             this.turnEndReason = turnEndReason;
+            this.turnEndError = turnEndError;
             this.toolName = toolName;
             this.raw = raw;
         }
@@ -87,6 +89,7 @@ public final class SdkEvents {
 
         String assistantText = null;
         String turnEndReason = null;
+        String turnEndError = null;
         String toolName = null;
         if (data != null) {
             if ("assistant/message".equals(type)) {
@@ -95,12 +98,22 @@ public final class SdkEvents {
                 Map<String, Object> reason = Json.asObject(data.get("reason"));
                 if (reason != null) {
                     turnEndReason = Json.str(reason.get("kind"), null);
+                    // 失败时把真实原因带出来（HTTP 状态、模型名、凭据问题都在这）
+                    Map<String, Object> error = Json.asObject(reason.get("error"));
+                    if (error != null) {
+                        StringBuilder builder = new StringBuilder();
+                        String message = Json.str(error.get("message"), null);
+                        String code = Json.str(error.get("code"), null);
+                        if (code != null) builder.append("[").append(code).append("] ");
+                        if (message != null) builder.append(message);
+                        turnEndError = builder.length() == 0 ? Json.write(error) : builder.toString();
+                    }
                 }
             } else if ("tool/call".equals(type) || "tool/result".equals(type)) {
                 toolName = Json.str(data.get("toolName"), Json.str(data.get("tool"), null));
             }
         }
-        return new Event(sessionId, type, seq, assistantText, turnEndReason, toolName, event);
+        return new Event(sessionId, type, seq, assistantText, turnEndReason, turnEndError, toolName, event);
     }
 
     /** 解析 session.status 通知；不是该通知时返回 null。 */

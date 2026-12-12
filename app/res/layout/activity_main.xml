@@ -5,30 +5,62 @@
     android:background="@color/dsh_bg"
     android:orientation="vertical">
 
-    <LinearLayout style="@style/Dsh.TopBar" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:orientation="vertical">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:gravity="center_vertical" android:orientation="horizontal">
-            <TextView style="@style/Dsh.Text.Title" android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/app_name" />
-            <TextView android:id="@+id/tv_engine_chip" style="@style/Dsh.Chip"
-                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chip_engine_unknown" />
-            <TextView android:id="@+id/tv_host_chip" style="@style/Dsh.Chip"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/dsh_space_xs" android:text="@string/chip_host_unknown" />
+    <!-- 顶部：圆形菜单 + 会话胶囊 + 状态胶囊 -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingLeft="@dimen/dsh_space_md" android:paddingRight="@dimen/dsh_space_md"
+        android:paddingTop="@dimen/dsh_space_md" android:paddingBottom="@dimen/dsh_space_xs">
+
+        <TextView android:id="@+id/btn_nav_drawer"
+            android:layout_width="44dp" android:layout_height="44dp"
+            android:background="@drawable/bg_circle_button"
+            android:gravity="center" android:text="☰" android:textColor="#c9cede"
+            android:textSize="18sp" />
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="44dp"
+            android:layout_weight="1" android:layout_marginStart="@dimen/dsh_space_sm"
+            android:background="@drawable/bg_pill_dark" android:gravity="center_vertical"
+            android:orientation="vertical" android:paddingLeft="14dp" android:paddingRight="14dp">
+            <TextView android:id="@+id/tv_session_title" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1"
+                android:text="@string/app_name" android:textColor="@color/dsh_text"
+                android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tv_state_detail" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1"
+                android:text="@string/chat_status_idle" android:textColor="@color/dsh_text_tertiary"
+                android:textSize="10sp" />
         </LinearLayout>
-        <TextView android:id="@+id/tv_state_detail" style="@style/Dsh.Text.Tiny"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end" />
+
+        <TextView android:id="@+id/tv_engine_chip" android:layout_width="wrap_content"
+            android:layout_height="44dp" android:layout_marginStart="@dimen/dsh_space_xs"
+            android:background="@drawable/bg_status_pill" android:gravity="center"
+            android:minWidth="64dp" android:paddingLeft="12dp" android:paddingRight="12dp"
+            android:text="@string/chip_engine_unknown" android:textColor="@color/dsh_text_secondary"
+            android:textSize="11sp" />
     </LinearLayout>
+
+    <TextView android:id="@+id/tv_host_chip" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginStart="@dimen/dsh_space_md"
+        android:layout_marginTop="2dp" android:background="@drawable/bg_status_pill"
+        android:paddingLeft="10dp" android:paddingRight="10dp" android:paddingTop="2dp"
+        android:paddingBottom="2dp" android:text="@string/chip_host_unknown"
+        android:textColor="@color/dsh_text_tertiary" android:textSize="10sp"
+        android:visibility="gone" />
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <ScrollView android:id="@+id/scroll_chat" android:layout_width="match_parent"
-            android:layout_height="match_parent" android:fillViewport="true">
+            android:layout_height="match_parent" android:fillViewport="true"
+            android:scrollbars="none">
             <LinearLayout android:id="@+id/chat_container" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:orientation="vertical"
                 android:paddingTop="@dimen/dsh_space_sm" android:paddingBottom="@dimen/dsh_space_md" />
         </ScrollView>
+
+        <TextView android:id="@+id/btn_scroll_bottom" android:layout_width="40dp"
+            android:layout_height="40dp" android:layout_gravity="bottom|end"
+            android:layout_margin="12dp" android:background="@drawable/bg_circle_button"
+            android:gravity="center" android:text="↓" android:textColor="#E6E9F0"
+            android:textSize="16sp" android:visibility="gone" />
 
         <LinearLayout android:id="@+id/empty_state" android:layout_width="match_parent"
             android:layout_height="match_parent" android:gravity="center" android:orientation="vertical"
@@ -47,30 +79,82 @@
         </LinearLayout>
     </FrameLayout>
 
+    <!-- 快捷胶囊行 -->
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/dsh_space_md" android:paddingRight="@dimen/dsh_space_md"
+        android:paddingBottom="@dimen/dsh_space_xs" android:scrollbars="none">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView android:id="@+id/chip_perm" android:layout_width="wrap_content"
+                android:layout_height="34dp" android:background="@drawable/bg_quick_pill"
+                android:gravity="center" android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:text="@string/perm_chip_partial" android:textColor="@color/dsh_warn"
+                android:textSize="12sp" />
+            <TextView android:id="@+id/chip_summary" android:layout_width="wrap_content"
+                android:layout_height="34dp" android:layout_marginStart="8dp"
+                android:background="@drawable/bg_quick_pill" android:gravity="center"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:text="@string/quick_summary" android:textColor="@color/dsh_text"
+                android:textSize="12sp" />
+            <TextView android:id="@+id/chip_workbench" android:layout_width="wrap_content"
+                android:layout_height="34dp" android:layout_marginStart="8dp"
+                android:background="@drawable/bg_quick_pill" android:gravity="center"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:text="@string/quick_workbench" android:textColor="@color/dsh_text"
+                android:textSize="12sp" />
+            <TextView android:id="@+id/chip_web_workbench" android:layout_width="wrap_content"
+                android:layout_height="34dp" android:layout_marginStart="8dp"
+                android:background="@drawable/bg_quick_pill" android:gravity="center"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:text="@string/web_workbench_title" android:textColor="@color/dsh_accent"
+                android:textSize="12sp" />
+            <TextView android:id="@+id/chip_phone" android:layout_width="wrap_content"
+                android:layout_height="34dp" android:layout_marginStart="8dp"
+                android:background="@drawable/bg_quick_pill" android:gravity="center"
+                android:paddingLeft="14dp" android:paddingRight="14dp"
+                android:text="@string/quick_phone" android:textColor="@color/dsh_text"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
     <TextView android:id="@+id/tv_attachments" style="@style/Dsh.Text.Tiny"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:paddingLeft="@dimen/dsh_space_md" android:paddingRight="@dimen/dsh_space_md"
         android:visibility="gone" />
 
+    <!-- 输入区：加号 + 圆角输入框 + 圆形发送 -->
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:background="@color/dsh_bg" android:orientation="horizontal"
-        android:paddingLeft="@dimen/dsh_space_md" android:paddingTop="@dimen/dsh_space_sm"
-        android:paddingRight="@dimen/dsh_space_md" android:paddingBottom="@dimen/dsh_space_sm">
-        <Button android:id="@+id/btn_pick_image" style="@style/Dsh.Button.Ghost"
-            android:layout_width="wrap_content" android:layout_height="@dimen/dsh_touch"
-            android:minWidth="44dp" android:text="@string/attach_image" />
-        <Button android:id="@+id/btn_pick_file" style="@style/Dsh.Button.Ghost"
-            android:layout_width="wrap_content" android:layout_height="@dimen/dsh_touch"
-            android:layout_marginStart="4dp" android:minWidth="44dp" android:text="@string/attach_file" />
-        <EditText android:id="@+id/et_input" style="@style/Dsh.Input" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1" android:hint="@string/chat_input_hint"
-            android:inputType="textMultiLine" android:maxLines="4" />
-        <Button android:id="@+id/btn_stop" style="@style/Dsh.Button.Ghost" android:layout_width="wrap_content"
-            android:layout_height="@dimen/dsh_touch" android:layout_marginStart="@dimen/dsh_space_sm"
-            android:text="@string/action_stop" android:visibility="gone" />
-        <Button android:id="@+id/btn_send" style="@style/Dsh.Button.Primary" android:layout_width="wrap_content"
-            android:layout_height="@dimen/dsh_touch" android:layout_marginStart="@dimen/dsh_space_sm"
-            android:text="@string/action_send" />
+        android:background="@color/dsh_bg" android:gravity="bottom" android:orientation="horizontal"
+        android:paddingLeft="@dimen/dsh_space_md" android:paddingTop="@dimen/dsh_space_xs"
+        android:paddingRight="@dimen/dsh_space_md" android:paddingBottom="@dimen/dsh_space_md">
+
+        <TextView android:id="@+id/btn_pick_image" android:layout_width="48dp"
+            android:layout_height="48dp" android:background="@drawable/bg_circle_button"
+            android:gravity="center" android:text="＋" android:textColor="#c9cede"
+            android:textSize="22sp" />
+
+        <EditText android:id="@+id/et_input" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp" android:layout_weight="1"
+            android:background="@drawable/bg_composer" android:gravity="center_vertical"
+            android:hint="@string/composer_hint" android:inputType="textMultiLine"
+            android:maxLines="5" android:minHeight="44dp" android:paddingLeft="16dp"
+            android:paddingTop="11dp" android:paddingRight="16dp" android:paddingBottom="11dp"
+            android:textColor="@color/dsh_text" android:textColorHint="@color/dsh_text_tertiary"
+            android:textSize="14sp" />
+
+        <TextView android:id="@+id/btn_send" android:layout_width="48dp"
+            android:layout_height="48dp" android:background="@drawable/bg_send_circle"
+            android:gravity="center" android:text="↑" android:textColor="#ffffff"
+            android:textSize="22sp" android:textStyle="bold" />
+
+        <TextView android:id="@+id/btn_stop" android:layout_width="48dp"
+            android:layout_height="48dp" android:background="@drawable/bg_send_stop"
+            android:gravity="center" android:text="■" android:textColor="#ffffff"
+            android:textSize="16sp" android:visibility="gone" />
+
+        <TextView android:id="@+id/btn_pick_file" android:layout_width="0dp"
+            android:layout_height="0dp" android:visibility="gone" />
     </LinearLayout>
 
     <include layout="@layout/include_bottom_nav" />

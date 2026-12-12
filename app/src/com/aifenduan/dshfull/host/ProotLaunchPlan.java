@@ -127,9 +127,24 @@ public final class ProotLaunchPlan {
         return guestCommand;
     }
 
+    /** 与引擎同一 proot 前缀，但换成别的 guest 子命令（用于 dsh web）。 */
+    public List<String> commandWithGuest(List<String> guestArgs) throws IOException {
+        return buildCommand(guestArgs, true);
+    }
+
+    /** 同上，但不追加 --patch（dsh web 子命令不接受该参数）。 */
+    public List<String> commandWithGuestNoPatch(List<String> guestArgs) throws IOException {
+        return buildCommand(guestArgs, false);
+    }
+
     public List<String> command() throws IOException {
+        return buildCommand(guestCommand, true);
+    }
+
+    private List<String> buildCommand(List<String> guest, boolean withPatch) throws IOException {
         if (!executablesReady()) throw new IOException("nativeLibraryDir 中缺少可执行 proot/loader");
         ensureDirectories();
+        ensureGuestDns();
         List<String> out = new ArrayList<String>();
         out.add(paths.prootExecutable.getAbsolutePath());
         out.add("--link2symlink");
@@ -147,13 +162,71 @@ public final class ProotLaunchPlan {
         out.add(guestWorkdir());
         // 注意：本机验证过的 Android 版 proot（5.1.107.95）不接受 `--` 分隔符，
         // 传入会报 unknown option 并拒绝启动。guest 命令直接跟在选项之后。
-        out.addAll(guestCommand);
+        out.addAll(guest);
         // 自定义中转站：dsh-home 里存在 provider patch 时追加 --patch，让运行时挂上 OpenAI 兼容渠道
-        if (customProviderPatch().isFile()) {
+        if (withPatch && customProviderPatch().isFile()) {
             out.add("--patch");
             out.add(CUSTOM_PROVIDER_GUEST_PATH);
         }
         return out;
+    }
+
+    /**
+     * 保证 guest 内能解析域名：rootfs 通常不带 /etc/resolv.conf，
+     * 而 proot 不会自动继承宿主的 DNS，缺了它任何 HTTPS 请求都会失败（表现为 llm/retry）。
+     */
+    private void ensureGuestDns() {
+        try {
+            java.io.File etc = new java.io.File(rootfs, "etc");
+            if (!etc.isDirectory() && !etc.mkdirs()) return;
+            java.io.File resolv = new java.io.File(etc, "resolv.conf");
+            if (resolv.isFile() && resolv.length() > 0) return;
+            String dns = readHostDns();
+            java.io.FileOutputStream out = new java.io.FileOutputStream(resolv);
+            try {
+                out.write(dns.getBytes("UTF-8"));
+                out.flush();
+            } finally {
+                out.close();
+            }
+            logLaunch("已写入 guest DNS 配置：" + dns.replace("\n", " "));
+        } catch (Throwable error) {
+            logLaunch("写 guest DNS 失败：" + error.getMessage());
+        }
+    }
+
+    private static void logLaunch(String message) {
+        try {
+            Class.forName("com.aifenduan.dshfull.host.LogFile")
+                    .getMethod("write", String.class, String.class).invoke(null, "launch", message);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 读宿主 DNS：优先 /etc/resolv.conf，退化为公共 DNS。 */
+    private static String readHostDns() {
+        StringBuilder builder = new StringBuilder();
+        try {
+            java.io.BufferedReader reader = new java.io.BufferedReader(
+                    new java.io.InputStreamReader(new java.io.FileInputStream("/etc/resolv.conf"), "UTF-8"));
+            try {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    String trimmed = line.trim();
+                    if (trimmed.startsWith("nameserver")) builder.append(trimmed).append('\n');
+                }
+            } finally {
+                reader.close();
+            }
+        } catch (Throwable ignored) {
+        }
+        if (builder.length() == 0) {
+            // 手机常见 DNS；也能覆盖运营商解析失败的情况
+            builder.append("nameserver 8.8.8.8\n");
+            builder.append("nameserver 223.5.5.5\n");
+        }
+        builder.append("options timeout:2 attempts:2\n");
+        return builder.toString();
     }
 
     /** guest 工作目录：工作区根或其子目录（由 App 设置）。 */
@@ -194,6 +267,19 @@ public final class ProotLaunchPlan {
         mkdir(paths.appTmp, "App tmp");
         mkdir(paths.dshHome, "DSH home");
         mkdir(paths.workspace, "workspace");
+        ensureWorkspaceSubdir();
+    }
+
+    /**
+     * 工作区子目录必须真实存在，否则 proot 的 -w 指向不存在目录会启动失败。
+     */
+    private void ensureWorkspaceSubdir() throws IOException {
+        String sub = workspaceSubdir == null ? "" : workspaceSubdir.trim();
+        while (sub.startsWith("/")) sub = sub.substring(1);
+        while (sub.endsWith("/")) sub = sub.substring(0, sub.length() - 1);
+        if (sub.isEmpty()) return;
+        File dir = new File(paths.workspace, sub);
+        mkdir(dir, "工作区子目录");
     }
 
     private static void mkdir(File dir, String label) throws IOException {

@@ -121,6 +121,38 @@ public final class CredentialsFile {
     }
 
     /** 只检查是否已有该键（不读取、不返回 Key 值）。 */
+    /**
+     * 读回已保存的 ref 值（只在内存里用，绝不打印/落日志）。
+     * 用于"输入框留空时复用已保存的 Key"。
+     */
+    public static String readRef(File dshHome, String refName) {
+        File file = fileFor(dshHome);
+        if (!file.isFile()) {
+            return null;
+        }
+        try {
+            String text = readUtf8(file);
+            String body = refsSection(text);
+            if (body == null) {
+                return null;
+            }
+            for (String line : body.split("\n")) {
+                String trimmed = line.trim();
+                if (trimmed.startsWith(refName + ":")) {
+                    String value = trimmed.substring(refName.length() + 1).trim();
+                    if (value.length() >= 2 && ((value.startsWith("'") && value.endsWith("'"))
+                            || (value.startsWith("\"") && value.endsWith("\"")))) {
+                        value = value.substring(1, value.length() - 1);
+                    }
+                    return value.isEmpty() ? null : value;
+                }
+            }
+            return null;
+        } catch (IOException error) {
+            return null;
+        }
+    }
+
     public static boolean hasRef(File dshHome, String refName) {
         File file = fileFor(dshHome);
         if (!file.isFile()) {

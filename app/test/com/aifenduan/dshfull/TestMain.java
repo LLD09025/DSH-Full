@@ -2,6 +2,8 @@ package com.aifenduan.dshfull;
 
 import com.aifenduan.dshfull.host.FirstRunTest;
 import com.aifenduan.dshfull.host.HostApiExtTest;
+import com.aifenduan.dshfull.host.UpdateCheckerTest;
+import com.aifenduan.dshfull.host.WebUiServerPatchTest;
 import com.aifenduan.dshfull.host.ProviderPatchTest;
 import com.aifenduan.dshfull.host.ProotLaunchPlanTest;
 import com.aifenduan.dshfull.hostapi.HostApiClientTest;
@@ -32,6 +34,8 @@ public final class TestMain {
             FirstRunTest.run();
             HostApiExtTest.run();
             ProviderPatchTest.run();
+            UpdateCheckerTest.run();
+            WebUiServerPatchTest.run();
             HostHandshakeTest.run();
             HostApiClientTest.run();
         } catch (Throwable error) {

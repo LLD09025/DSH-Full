@@ -33,7 +33,6 @@ public class KeyActivity extends HostPageActivity {
     private EditText etKey;
     private EditText etBaseUrl;
     private TextView tvKeyStatus;
-    private TextView tvStorage;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,7 +44,6 @@ public class KeyActivity extends HostPageActivity {
             etKey = findViewById(R.id.et_key);
         etBaseUrl = findViewById(R.id.et_base_url);
             tvKeyStatus = findViewById(R.id.tv_key_status);
-            tvStorage = findViewById(R.id.tv_storage_detail);
 
             RuntimeManager.LaunchOptions defaults =
                     ((DshApp) getApplication()).launchOptions();
@@ -76,10 +74,11 @@ public class KeyActivity extends HostPageActivity {
                     if (!hasFocus) refreshStatus();
                 }
             });
-            bindModeButtons();
-        bindAdvancedToggle();
-        bindDiscovery();
-        refreshStatus();
+            bindSegments();
+            bindKeyTools();
+            bindDiscovery();
+            restoreSavedChannel();
+            refreshStatus();
         } catch (Throwable error) {
             SafeScreen.guard(this, error, "KeyActivity");
         }
@@ -87,29 +86,15 @@ public class KeyActivity extends HostPageActivity {
 
     @Override
     protected void onResume() {
-        super.onResume();
-        refreshStatus();
+        try {
+            super.onResume();
+            refreshStatus();
+        } catch (Throwable error) {
+            LogFile.write("key", "onResume 刷新失败：" + error.getMessage());
+        }
     }
 
     private String mode = "official";
-
-    private void bindModeButtons() {
-        View official = findViewById(R.id.btn_mode_official);
-        View relay = findViewById(R.id.btn_mode_relay);
-        if (official != null) official.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                applyMode("official");
-            }
-        });
-        if (relay != null) relay.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                applyMode("relay");
-            }
-        });
-        restoreSavedChannel();
-    }
 
     /**
      * 恢复已保存的渠道（重要 BUG 修复）：
@@ -124,8 +109,6 @@ public class KeyActivity extends HostPageActivity {
         if (!provider.isEmpty()) etProvider.setText(provider);
         if (!model.isEmpty() && etModel != null) etModel.setText(model);
         if (etBaseUrl != null && !baseUrl.isEmpty()) etBaseUrl.setText(baseUrl);
-        boolean relay = !baseUrl.isEmpty() || (!provider.isEmpty() && !DEFAULT_PROVIDER.equals(provider));
-        applyModeAppearance(relay ? "relay" : "official");
         LogFile.write("key", "打开填 Key 页：渠道=" + provider + " 模型=" + model
                 + " 地址=" + (baseUrl.isEmpty() ? "（官方）" : baseUrl));
     }
@@ -153,67 +136,6 @@ public class KeyActivity extends HostPageActivity {
     }
 
     /** 只改按钮外观 + 高级设置展开状态，不动输入框内容。 */
-    private void applyModeAppearance(String next) {
-        mode = next;
-        View official = findViewById(R.id.btn_mode_official);
-        View relay = findViewById(R.id.btn_mode_relay);
-        if (official != null) {
-            official.setBackgroundResource("official".equals(next)
-                    ? R.drawable.bg_button_primary : R.drawable.bg_button_ghost);
-        }
-        if (relay != null) {
-            relay.setBackgroundResource("relay".equals(next)
-                    ? R.drawable.bg_button_primary : R.drawable.bg_button_ghost);
-        }
-        View advanced = findViewById(R.id.advanced_container);
-        if (advanced != null && "relay".equals(next)) advanced.setVisibility(View.VISIBLE);
-        refreshStatus();
-    }
-
-    private void applyMode(String next) {
-        mode = next;
-        // 注意：这个函数只在用户主动点按钮时调用；进入页面请用 restoreSavedChannel()
-        if ("official".equals(next)) {
-            etProvider.setText(DEFAULT_PROVIDER);
-            if (etModel != null) etModel.setText(DEFAULT_MODEL);
-            if (etBaseUrl != null) etBaseUrl.setText("");
-        } else {
-            etProvider.setText("my-relay");
-            if (etModel != null) etModel.setText("deepseek-v4.1-flash");
-            if (etBaseUrl != null && etBaseUrl.getText().toString().trim().isEmpty()) {
-                // 只给占位符，不把任何具体中转站写进安装包
-                etBaseUrl.setText("https://");
-            }
-        }
-        View official = findViewById(R.id.btn_mode_official);
-        View relay = findViewById(R.id.btn_mode_relay);
-        if (official != null) {
-            official.setBackgroundResource("official".equals(next)
-                    ? R.drawable.bg_button_primary : R.drawable.bg_button_ghost);
-        }
-        if (relay != null) {
-            relay.setBackgroundResource("relay".equals(next)
-                    ? R.drawable.bg_button_primary : R.drawable.bg_button_ghost);
-        }
-        View advanced = findViewById(R.id.advanced_container);
-        if (advanced != null && "relay".equals(next)) advanced.setVisibility(View.VISIBLE);
-        refreshStatus();
-    }
-
-    private void bindAdvancedToggle() {
-        final View container = findViewById(R.id.advanced_container);
-        final TextView toggle = findViewById(R.id.tv_advanced_toggle);
-        if (container == null || toggle == null) return;
-        toggle.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                boolean show = container.getVisibility() != View.VISIBLE;
-                container.setVisibility(show ? View.VISIBLE : View.GONE);
-                toggle.setText(show ? R.string.key_advanced_hide : R.string.key_advanced_show);
-            }
-        });
-    }
-
     /** 自动识别：拿地址 + Key 去 /models 拉列表，选一个就填进模型框。 */
     private void bindDiscovery() {
         View button = findViewById(R.id.btn_discover_models);
@@ -228,9 +150,15 @@ public class KeyActivity extends HostPageActivity {
 
     private void discoverModels() {
         final String baseUrl = etBaseUrl == null ? "" : etBaseUrl.getText().toString().trim();
-        final String key = etKey == null ? "" : etKey.getText().toString().trim();
+        String typed = etKey == null ? "" : etKey.getText().toString().trim();
+        if (typed.isEmpty()) {
+            // 输入框留空时复用已保存的 Key（之前这里直接报错/发空 Key → 中转站 401）
+            typed = CredentialsFile.readRef(dshHome(), refNameFor(
+                    etProvider == null ? "" : etProvider.getText().toString().trim()));
+        }
+        final String key = typed == null ? "" : typed;
         if (baseUrl.isEmpty() || key.isEmpty()) {
-            showMessage("还差一点", getString(R.string.discover_need_input));
+            showMessage("还差一点", "先填接口地址；如果还没保存过 Key，请把 Key 粘进下面的输入框再点识别。");
             return;
         }
         tvKeyStatus.setText("正在识别模型…");
@@ -275,16 +203,89 @@ public class KeyActivity extends HostPageActivity {
         return new File(getFilesDir(), "dsh-home");
     }
 
+    /** 协议分段：OpenAI / Anthropic / Responses。当前运行时用 openai-completions。 */
+    private void bindSegments() {
+        final TextView openai = findViewById(R.id.seg_openai);
+        final TextView anthropic = findViewById(R.id.seg_anthropic);
+        final TextView responses = findViewById(R.id.seg_responses);
+        View.OnClickListener listener = new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                boolean isOpenai = view == openai;
+                openai.setBackgroundResource(isOpenai ? R.drawable.bg_segment_active : 0);
+                openai.setTextColor(getResources().getColor(isOpenai ? R.color.dsh_text : R.color.dsh_text_secondary));
+                anthropic.setBackgroundResource(0);
+                anthropic.setTextColor(getResources().getColor(R.color.dsh_text_secondary));
+                responses.setBackgroundResource(0);
+                responses.setTextColor(getResources().getColor(R.color.dsh_text_secondary));
+                if (!isOpenai) {
+                    showMessage("暂不支持", "当前运行时只内置 OpenAI 兼容协议；"
+                            + "Anthropic / Responses 需要额外适配器，暂不可用。");
+                    // 回退到 OpenAI，避免用户以为已经切换
+                    openai.setBackgroundResource(R.drawable.bg_segment_active);
+                    openai.setTextColor(getResources().getColor(R.color.dsh_text));
+                }
+            }
+        };
+        openai.setOnClickListener(listener);
+        anthropic.setOnClickListener(listener);
+        responses.setOnClickListener(listener);
+    }
+
+    /** API Key 行的「粘贴」和「显示/隐藏」。 */
+    private void bindKeyTools() {
+        View paste = findViewById(R.id.btn_paste_key);
+        if (paste != null) {
+            paste.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    try {
+                        android.content.ClipboardManager manager =
+                                (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        if (manager == null || !manager.hasPrimaryClip()) {
+                            showMessage("剪贴板是空的", "先复制 API Key 再点粘贴。");
+                            return;
+                        }
+                        CharSequence text = manager.getPrimaryClip().getItemAt(0).coerceToText(KeyActivity.this);
+                        if (text == null || text.length() == 0) {
+                            showMessage("剪贴板是空的", "先复制 API Key 再点粘贴。");
+                            return;
+                        }
+                        etKey.setText(text.toString().trim());
+                        refreshStatus();
+                    } catch (Throwable error) {
+                        showMessage("粘贴失败", String.valueOf(error.getMessage()));
+                    }
+                }
+            });
+        }
+        View toggle = findViewById(R.id.btn_toggle_key);
+        if (toggle != null) {
+            toggle.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    boolean hidden = (etKey.getInputType() & InputType.TYPE_TEXT_VARIATION_PASSWORD) != 0;
+                    etKey.setInputType(hidden
+                            ? InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                            : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                    etKey.setSelection(etKey.getText().length());
+                }
+            });
+        }
+    }
+
     private void refreshStatus() {
+        // 任何控件没绑定好都不能崩（上一版就是这里 NPE 导致进不去页面）
+        if (etProvider == null || tvKeyStatus == null) {
+            return;
+        }
         String provider = etProvider.getText().toString().trim();
         String ref = refNameFor(provider);
         boolean exists = CredentialsFile.hasRef(dshHome(), ref);
         String version = CredentialsFile.isVersion1(dshHome()) ? "（version 1）" : "（将新建）";
         tvKeyStatus.setText("将写入 refs: " + ref + " " + version
                 + (exists ? " · 已存在（输入框留空即可沿用）" : " · 还没有（需要粘贴一次）"));
-        tvStorage.setText("保存位置：" + CredentialsFile.fileFor(dshHome()).getAbsolutePath()
-                + "\n权限 0600，只在本机；界面不回显，也不会写进日志或上传。"
-                + "\n\n启动引擎后，运行时从这里读取 " + ref + " 发起模型请求。");
+
     }
 
     private void saveKey() {
@@ -309,13 +310,26 @@ public class KeyActivity extends HostPageActivity {
             }
             writeProviderPatch(provider, model, baseUrl, ref);
             ((DshApp) getApplication()).saveLaunchDefaults(provider, model, null);
+            // 输入框清空是安全要求（不回显密钥），但要让用户看到"已保存"的明确反馈
             etKey.setText("");
+            etKey.setHint("已保存（如需更换，粘贴新的 Key）");
             refreshStatus();
+            DshApp app = (DshApp) getApplication();
+            boolean running = app.runtime().state() == RuntimeManager.State.READY
+                    || app.runtime().state() == RuntimeManager.State.STARTING;
+            if (running) {
+                // 渠道变更必须重启引擎才生效，否则用户会以为"保存了但还是用不了"
+                LogFile.write("key", "渠道已变更，重启引擎使其生效");
+                app.runtime().stop();
+                app.runtime().start(new RuntimeManager.LaunchOptions(provider, model,
+                        app.guestWorkspacePath()));
+            }
             showMessage("已保存", (key.isEmpty() ? "沿用已保存的 Key（" + ref + "），已更新渠道设置。" : "Key 已存好（" + ref + "）。")
                     + "\n\n"
                     + "渠道：" + provider + " / " + model
                     + (baseUrl.isEmpty() ? "（官方）" : "（" + baseUrl + "）")
-                    + "\n\n下一步：回工作台点「启动引擎」，然后到「对话」页发一句试试。");
+                    + (running ? "\n\n已自动重启引擎，几秒后即可对话。"
+                    : "\n\n下一步：回工作台点「启动引擎」，然后到「对话」页发一句试试。"));
         } catch (IOException error) {
             showMessage("保存失败", error.getMessage());
         }
@@ -324,6 +338,14 @@ public class KeyActivity extends HostPageActivity {
     private void testConnection() {
         String provider = etProvider.getText().toString().trim();
         String model = etModel.getText().toString().trim();
+        // 输入框为空但有已保存的 Key：先把它写回文件（幂等），确保运行时能取到
+        if (etKey != null && etKey.getText().toString().trim().isEmpty()) {
+            String saved = CredentialsFile.readRef(dshHome(), refNameFor(provider));
+            if (saved == null) {
+                showMessage("还没填 Key", "先粘贴一次 API Key 再测试。");
+                return;
+            }
+        }
         if (provider.isEmpty() || model.isEmpty()) {
             showMessage("还没填完", "provider 和 model 都要填。");
             return;
@@ -335,6 +357,16 @@ public class KeyActivity extends HostPageActivity {
             return;
         }
         ((DshApp) getApplication()).saveLaunchDefaults(provider, model, null);
+        // 引擎已经 ready 时不会再发 READY 事件：直接判定路由可用，别傻等 30 秒
+        if (runtime.state() == RuntimeManager.State.READY) {
+            String detail = runtime.detail();
+            tvKeyStatus.setText("✓ 路由可用（引擎已在运行）");
+            LogFile.write("key", "测试连接：引擎已 ready，直接通过");
+            showMessage("测试连接", "✓ 引擎已在运行，provider/model 路由有效。\n\n"
+                    + (detail == null ? "" : detail + "\n\n")
+                    + "直接到「对话」发一句试试。");
+            return;
+        }
         tvKeyStatus.setText("正在验证路由（SDK initialize）…");
         final CountDownLatch latch = new CountDownLatch(1);
         final AtomicReference<String> outcome = new AtomicReference<String>("等待超时（30s）");

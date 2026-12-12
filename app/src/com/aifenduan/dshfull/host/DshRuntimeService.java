@@ -95,9 +95,30 @@ public class DshRuntimeService extends Service {
         runtime.addListener(listener);
     }
 
+    private android.os.PowerManager.WakeLock wakeLock;
+
+    /** 保活：持有部分唤醒锁，避免息屏后 node 进程被挂起。 */
+    private void acquireWakeLock() {
+        try {
+            if (wakeLock != null) return;
+            android.os.PowerManager power = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+            if (power == null) return;
+            wakeLock = power.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK,
+                    getPackageName() + ":dsh-runtime");
+            wakeLock.setReferenceCounted(false);
+            wakeLock.acquire();
+            LogFile.write("keepalive", "已持有唤醒锁");
+        } catch (Throwable error) {
+            LogFile.write("keepalive", "唤醒锁失败：" + error.getMessage());
+        }
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         HomeSeeder.ensure(this);
+            HomeSeeder.ensureProfile(this, "web");
+        WebUiHolder.warm(this);
+        acquireWakeLock();
         LogFile.write("service", "onStartCommand action=" + (intent == null ? "null" : intent.getAction()));
         startForegroundCompat(runtime.state().wire());
         String action = intent == null ? null : intent.getAction();
@@ -121,6 +142,10 @@ public class DshRuntimeService extends Service {
 
     @Override
     public void onDestroy() {
+        try {
+            if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+        } catch (Throwable ignored) {
+        }
         if (runtime != null && listener != null) {
             runtime.removeListener(listener);
         }
@@ -166,7 +191,7 @@ public class DshRuntimeService extends Service {
             builder = new Notification.Builder(this);
         }
         return builder
-                .setSmallIcon(android.R.drawable.stat_notify_sync)
+                .setSmallIcon(R.drawable.ic_notify)
                 .setContentTitle(getString(R.string.app_name))
                 .setContentText(text)
                 .setOngoing(true)

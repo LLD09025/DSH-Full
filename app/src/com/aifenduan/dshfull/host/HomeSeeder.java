@@ -24,6 +24,30 @@ final class HomeSeeder {
     }
 
     /** 返回是否发生了播种。 */
+    /**
+     * 补一个 profile（例如 web）：老用户的 dsh-home 里只有 dsh-full，
+     * 缺少 web profile 会让「完整工作台」起不来。只在缺失时复制，不覆盖用户数据。
+     */
+    static void ensureProfile(Context context, String profile) {
+        try {
+            File home = new File(context.getFilesDir(), "dsh-home");
+            File target = new File(home, "profiles/" + profile);
+            if (new File(target, "package.json").isFile()) return;
+            RuntimeLayout layout = new RuntimeLayout(new File(context.getFilesDir(), "runtime"));
+            File versionDir = layout.currentDir();
+            if (versionDir == null) return;
+            File source = new File(versionDir, "rootfs/root/.dsh/profiles/" + profile);
+            if (!source.isDirectory()) {
+                LogFile.write("seed", "payload 里没有 profile：" + profile);
+                return;
+            }
+            copyTree(source, target);
+            LogFile.write("seed", "已补齐 profile：" + profile);
+        } catch (Throwable error) {
+            LogFile.write("seed", "补齐 profile 失败：" + profile + " · " + error.getMessage());
+        }
+    }
+
     static boolean ensure(Context context) {
         File files = context.getFilesDir();
         File home = new File(files, "dsh-home");
@@ -63,6 +87,11 @@ final class HomeSeeder {
             for (File child : children) {
                 copyTree(child, new File(target, child.getName()));
             }
+            return;
+        }
+        // 关键：已存在的文件一律不覆盖。播种只补齐缺失的 profile，
+        // 绝不能冲掉用户的凭据、会话与自定义渠道配置。
+        if (target.isFile()) {
             return;
         }
         File parent = target.getParentFile();

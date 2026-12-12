@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- DSH 设计系统 · 深色（品牌基线：底色 #08080b · 主色紫 #8b7cff · 强调青 #4fd1c5） -->
-    <color name="dsh_bg">#08080b</color>
-    <color name="dsh_bg_raised">#0e1118</color>
-    <color name="dsh_card">#141821</color>
-    <color name="dsh_card_alt">#11151d</color>
-    <color name="dsh_stroke">#252b3a</color>
-    <color name="dsh_divider">#1c2230</color>
-    <color name="dsh_primary">#8b7cff</color>
-    <color name="dsh_primary_pressed">#7a6bee</color>
-    <color name="dsh_primary_disabled">#3a3f55</color>
-    <color name="dsh_accent">#4fd1c5</color>
-    <color name="dsh_text">#f4f4f7</color>
-    <color name="dsh_text_secondary">#9aa0b0</color>
-    <color name="dsh_text_tertiary">#6b7280</color>
-    <color name="dsh_danger">#ff6b6b</color>
-    <color name="dsh_warn">#ffb454</color>
-    <color name="dsh_success">#4fd1c5</color>
-    <color name="dsh_bubble_user">#8b7cff</color>
-    <color name="dsh_bubble_user_text">#ffffff</color>
-    <color name="dsh_chip_bg">#1b2130</color>
-    <color name="dsh_nav_inactive">#6b7280</color>
-    <color name="dsh_scrim">#66000000</color>
-    <color name="ic_launcher_background">#08080b</color>
+    <!-- 配色取自开源项目 dsh-Go（MIT，作者 CikeSeven）的「深海石板」夜间配色 -->
+    <color name="dsh_bg">#1B1C23</color>
+    <color name="dsh_bg_raised">#1D222C</color>
+    <color name="dsh_card">#232730</color>
+    <color name="dsh_card_alt">#272C36</color>
+    <color name="dsh_stroke">#2D323C</color>
+    <color name="dsh_divider">#343944</color>
+    <color name="dsh_primary">#7FA8FF</color>
+    <color name="dsh_primary_pressed">#6C97F2</color>
+    <color name="dsh_primary_disabled">#3A4152</color>
+    <color name="dsh_accent">#8FC7FF</color>
+    <color name="dsh_text">#E6E9F0</color>
+    <color name="dsh_text_secondary">#A9B0BF</color>
+    <color name="dsh_text_tertiary">#7C8494</color>
+    <color name="dsh_danger">#FF8A8A</color>
+    <color name="dsh_warn">#E9C46A</color>
+    <color name="dsh_success">#7FC8A9</color>
+    <color name="dsh_bubble_user">#2F4A75</color>
+    <color name="dsh_bubble_user_text">#EAF1FF</color>
+    <color name="dsh_chip_bg">#272C36</color>
+    <color name="dsh_nav_inactive">#7C8494</color>
+    <color name="dsh_scrim">#99000000</color>
+    <color name="ic_launcher_background">#1B1C23</color>
 </resources>

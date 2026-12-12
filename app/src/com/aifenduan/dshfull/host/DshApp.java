@@ -47,6 +47,12 @@ public class DshApp extends Application {
                 android.util.Log.w("DshFull", "host 插件同步失败", error);
             }
             installStateLogger();
+        // 应用冷启动就开始预热 Web UI，用户点开时通常已就绪
+        try {
+            WebUiHolder.warm(this);
+        } catch (Throwable ignored) {
+        }
+        checkUpdateInBackground();
         LogFile.write("credentials", CredentialsFile.diagnose(new File(getFilesDir(), "dsh-home"))
                 .replace("\n", " | "));
         startHostChannel();
@@ -131,6 +137,7 @@ public class DshApp extends Application {
      * 进 App 时自动启动引擎：运行时已安装、未在运行、且有凭据时才做，避免无 Key 空转。
      */
     public void autoStartEngineIfPossible() {
+
         try {
             if (!autoStartEnabled()) return;
             if (runtime.state() == RuntimeManager.State.NOT_INSTALLED) return;
@@ -200,6 +207,29 @@ public class DshApp extends Application {
         while (clean.startsWith("/")) clean = clean.substring(1);
         while (clean.endsWith("/")) clean = clean.substring(0, clean.length() - 1);
         return clean.isEmpty() ? "/root/workspace" : "/root/workspace/" + clean;
+    }
+
+    /** 启动时静默检查更新：只写日志，不弹窗打扰；用户可在设置里手动检查。 */
+    private void checkUpdateInBackground() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    int code = 0;
+                    String version = "0.0.0";
+                    try {
+                        android.content.pm.PackageInfo info = getPackageManager()
+                                .getPackageInfo(getPackageName(), 0);
+                        code = info.versionCode;
+                        version = info.versionName;
+                    } catch (Exception ignored) {
+                    }
+                    UpdateChecker.Result result = UpdateChecker.check(code, version);
+                    LogFile.write("update", "启动检查：" + result.describe().replace("\n", " "));
+                } catch (Throwable ignored) {
+                }
+            }
+        }, "update-check-startup").start();
     }
 
     public RuntimeManager runtime() {

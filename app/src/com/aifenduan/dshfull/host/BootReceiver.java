@@ -33,6 +33,7 @@ public class BootReceiver extends BroadcastReceiver {
                 return;
             }
             HomeSeeder.ensure(context);
+            HomeSeeder.ensureProfile(context, "web");
             DshRuntimeService.start(context);
             LogFile.write("boot", "已拉起前台引擎服务");
         } catch (Throwable error) {

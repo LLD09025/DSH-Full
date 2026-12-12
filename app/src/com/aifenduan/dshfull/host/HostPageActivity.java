@@ -236,7 +236,7 @@ public abstract class HostPageActivity extends Activity {
     protected void bindBottomNav(int selectedId) {
         bindNavItem(R.id.nav_chat, MainActivity.class, selectedId);
         bindNavItem(R.id.nav_sessions, SessionsActivity.class, selectedId);
-        bindNavItem(R.id.nav_workbench, WorkbenchActivity.class, selectedId);
+        bindNavItem(R.id.nav_workbench, WebShellActivity.class, selectedId);
         bindNavItem(R.id.nav_settings, SettingsActivity.class, selectedId);
     }
 

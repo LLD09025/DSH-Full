@@ -402,6 +402,8 @@ public final class HostApiClient implements Closeable {
                     (int) connectTimeoutMs);
             candidate.setTcpNoDelay(true);
             candidate.setKeepAlive(true);
+            // 读超时：避免对端静默断开后读线程永久阻塞
+            candidate.setSoTimeout((int) Math.max(30000L, requestTimeoutMs * 2));
         } catch (IOException error) {
             closeQuietly(candidate);
             throw HostApiException.notConnected("连接 " + handshake.endpoint() + " 失败：" + error.getMessage());

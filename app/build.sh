@@ -8,7 +8,7 @@ SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/root/android-sdk}}"
 BT="${ANDROID_BUILD_TOOLS:-$SDK/build-tools/35.0.0}"
 PLAT="${ANDROID_PLATFORM_JAR:-$SDK/platforms/android-34/android.jar}"
 KS="${ANDROID_DEBUG_KEYSTORE:-$HOME/.android/debug.keystore}"
-APK_NAME="DSH-Full-0.33.0.apk"
+APK_NAME="DSH-Full-0.59.0.apk"
 OUT="$ROOT/build"
 
 for tool in aapt2 d8 zipalign apksigner; do

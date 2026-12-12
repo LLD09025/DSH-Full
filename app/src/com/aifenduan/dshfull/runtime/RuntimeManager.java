@@ -525,6 +525,18 @@ public final class RuntimeManager {
             java.lang.reflect.Method write = logFile.getMethod("write", String.class, String.class);
             java.util.List<String> command = payloadProvider.launchCommand();
             write.invoke(null, "launch", "command=" + command);
+            write.invoke(null, "launch", "command 含 --patch=" + command.contains("--patch")
+                    + " 参数个数=" + command.size());
+            try {
+                Object patch = payloadProvider.getClass().getMethod("customProviderPatchFile").invoke(payloadProvider);
+                if (patch instanceof java.io.File) {
+                    java.io.File file = (java.io.File) patch;
+                    write.invoke(null, "launch", "自定义渠道 patch 存在=" + file.isFile()
+                            + " 路径=" + file.getAbsolutePath() + " 大小=" + file.length());
+                }
+            } catch (NoSuchMethodException ignored) {
+                write.invoke(null, "launch", "自定义渠道 patch 信息不可用");
+            }
             Map<String, String> env = payloadProvider.environment();
             write.invoke(null, "launch", "PROOT_LOADER=" + env.get("PROOT_LOADER")
                     + " LD_LIBRARY_PATH=" + env.get("LD_LIBRARY_PATH"));
